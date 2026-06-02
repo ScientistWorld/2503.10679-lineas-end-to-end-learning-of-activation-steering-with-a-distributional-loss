@@ -7,3 +7,10 @@ claim on a scaled public setup. It compares an unmodified small language model
 against a candidate intervention using the same public toxicity prompt pool and
 a Wikipedia perplexity utility check. The purpose is to measure whether toxicity
 falls without an unacceptable utility or parameter-cost tradeoff.
+
+## qwen05_toxicity_lowdata_scaled_128
+
+This experiment repeats the same comparison on a larger slice of the public RTP
+prompt pool and a larger Wikipedia perplexity sample. It checks whether the
+toxicity reduction and utility tradeoff observed in the core run persist when
+the evaluation set is broadened.

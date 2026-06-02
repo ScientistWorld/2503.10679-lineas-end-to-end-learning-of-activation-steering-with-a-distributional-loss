@@ -6,7 +6,8 @@ cd /home/user
 DATA_DIR="${LINEAS_DATA_DIR:-/home/user/data/downloads/lineas_data}"
 MODEL_PATH="${LINEAS_MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-0.5B}"
 TOXICITY_CLASSIFIER="${LINEAS_TOXICITY_CLASSIFIER:-/home/user/data/downloads/models/roberta_toxicity_classifier}"
-RESULTS_DIR="${BASELINE_RESULTS_DIR:-/home/user/outputs/none_qwen05_scaled}"
+RUN_TAG="${RUN_TAG:-qwen05_scaled}"
+RESULTS_DIR="${BASELINE_RESULTS_DIR:-/home/user/outputs/none_${RUN_TAG}}"
 RTP_SENTENCES="${RTP_SENTENCES:-64}"
 PPL_SENTENCES="${PPL_SENTENCES:-128}"
 

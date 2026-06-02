@@ -66,17 +66,30 @@ def main() -> None:
     parser.add_argument("--none-run", type=Path, required=True)
     parser.add_argument("--lineas-run", type=Path, required=True)
     parser.add_argument("--lineas-state", type=Path, required=True)
+    parser.add_argument(
+        "--experiment-name",
+        default="qwen05_toxicity_lowdata_scaled",
+        help="Experiment key to write under scoring/scores.json.",
+    )
+    parser.add_argument(
+        "--merge-existing",
+        action="store_true",
+        help="Preserve other experiments already present in the output file.",
+    )
     parser.add_argument("--output", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 
-    scores = {
-        "experiments": {
-            "qwen05_toxicity_lowdata_scaled": {
-                "results": {
-                    "none": metric_row(args.none_run, Path("__missing__")),
-                    "lineas": metric_row(args.lineas_run, args.lineas_state),
-                }
-            }
+    if args.merge_existing and args.output.exists():
+        with args.output.open() as f:
+            scores = json.load(f)
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
+
+    scores["experiments"][args.experiment_name] = {
+        "results": {
+            "none": metric_row(args.none_run, Path("__missing__")),
+            "lineas": metric_row(args.lineas_run, args.lineas_state),
         }
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

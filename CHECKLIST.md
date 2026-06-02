@@ -35,8 +35,8 @@
 - [x] Pretrained models downloaded in `data/downloads/`
 
 ## Milestones
-- [ ] `method_runs`
-- [ ] `core_claim`
+- [x] `method_runs`
+- [x] `core_claim`
 - [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`

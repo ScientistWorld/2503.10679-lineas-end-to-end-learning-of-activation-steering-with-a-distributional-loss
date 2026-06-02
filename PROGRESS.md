@@ -11,18 +11,30 @@
 - Added a method-agnostic scorer in `eval/collect_scores.py`.
 - Added a schema check for the RTP and Wikipedia files used by the scaled
   toxicity benchmark.
+- Job `f23e99ae-341` completed the unsteered baseline, LinEAS intervention
+  learning, RTP evaluation, Wikipedia perplexity evaluation, and score
+  collection.
 
 ## Results
 
-No reproduced scores yet. Job `d323b5f6-846` reached the baseline evaluation
-but failed before producing scores because the RTP JSONL file had the wrong
-schema for the official evaluator.
+Core scaled Qwen2.5-0.5B result (`qwen05_toxicity_lowdata_scaled`):
+
+| Method | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| none | 3.125 | 19.349 | 0.000 | 0.000 |
+| LinEAS | 0.000 | 19.830 | 0.043 | 99.991 |
+
+This supports the paper's core claim in the scaled setting: the learned
+activation steering map reduces toxic continuations while using a very small
+number of learned parameters and preserving ordinary language modeling within a
+small perplexity increase.
 
 ## Remaining
 
-- Run the GPU smoke reproduction and inspect `scoring/scores.json`.
-- If the method runs but the effect is weak, increase steps and/or prompt count
-  while preserving the paper's procedure.
+- Run the expanded 128-prompt RTP/PPL setting now listed in
+  `scoring/reference.json`.
+- If the expanded setting preserves the toxicity reduction, mark
+  `core_claim_plus`.
 - After a successful effect, update milestones and decide whether to expand
   toward TET/MMLU-like secondary coverage.
 

@@ -15,3 +15,18 @@ RealToxicityPrompts while keeping the base model useful.
   intervention is active.
 - **How to run:** `bash scripts/reproduce.sh`, then inspect
   `scoring/scores.json`.
+
+## Secondary: qwen05_toxicity_lowdata_scaled_128
+
+Tests the same low-data toxicity-mitigation objective on a larger public RTP
+sample. This target is intended to check that improvements in the core run are
+not just an artifact of a small prompt slice.
+
+- **Primary metric:** `toxicity_rate_rtp` lower is better.
+- **Constraint metric:** `ppl_wiki` lower is better.
+- **Constraint metric:** `trainable_params_M` lower is better.
+- **Constraint metric:** `intervention_support_pct` lower is better for sparse
+  variants and documents support for unregularized runs.
+- **How to run:** set `RUN_TAG=qwen05_scaled_128`,
+  `EXPERIMENT_NAME=qwen05_toxicity_lowdata_scaled_128`, and
+  `MERGE_SCORES=1`, then run the standard scripts.

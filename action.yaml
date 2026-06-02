@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Retry after fixing RTP JSONL schema: run unsteered Qwen2.5-0.5B baseline, 100-step LinEAS intervention, RTP/PPL evaluation, and scoring."
+milestone: core_claim
+notes: "Run expanded qwen05_scaled_128 setting: 128 RTP prompts, 256 PPL sentences, 100-step LinEAS, merge scores to test core_claim_plus."

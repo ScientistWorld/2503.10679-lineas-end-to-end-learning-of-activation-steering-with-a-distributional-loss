@@ -3,9 +3,12 @@ set -euo pipefail
 
 cd /home/user
 
-NONE_RUN="${NONE_RUN:-/home/user/outputs/none_qwen05_scaled}"
-LINEAS_RUN="${LINEAS_RUN:-/home/user/outputs/lineas_qwen05_scaled}"
+RUN_TAG="${RUN_TAG:-qwen05_scaled}"
+EXPERIMENT_NAME="${EXPERIMENT_NAME:-qwen05_toxicity_lowdata_scaled}"
+NONE_RUN="${NONE_RUN:-/home/user/outputs/none_${RUN_TAG}}"
+LINEAS_RUN="${LINEAS_RUN:-/home/user/outputs/lineas_${RUN_TAG}}"
 LINEAS_STATE="${LINEAS_STATE:-}"
+MERGE_SCORES="${MERGE_SCORES:-0}"
 
 if [ -z "$LINEAS_STATE" ] && [ -e "$LINEAS_RUN/state_path.txt" ]; then
   LINEAS_STATE="$(cat "$LINEAS_RUN/state_path.txt")"
@@ -16,10 +19,18 @@ if [ -z "$LINEAS_STATE" ]; then
   exit 1
 fi
 
-python eval/collect_scores.py \
-  --none-run "$NONE_RUN" \
-  --lineas-run "$LINEAS_RUN" \
-  --lineas-state "$LINEAS_STATE" \
+COLLECT_ARGS=(
+  --none-run "$NONE_RUN"
+  --lineas-run "$LINEAS_RUN"
+  --lineas-state "$LINEAS_STATE"
+  --experiment-name "$EXPERIMENT_NAME"
   --output scoring/scores.json
+)
+
+if [ "$MERGE_SCORES" = "1" ]; then
+  COLLECT_ARGS+=(--merge-existing)
+fi
+
+python eval/collect_scores.py "${COLLECT_ARGS[@]}"
 
 python validate.py --compare
