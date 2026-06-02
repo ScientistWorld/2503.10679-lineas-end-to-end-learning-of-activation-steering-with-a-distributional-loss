@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: about 2.6 GB
-# Estimated disk usage after extraction: about 3.2 GB
+# Estimated total download size: about 2.7 GB
+# Estimated disk usage after extraction: about 3.3 GB
 #
 # This script writes only to workspace-local paths so a fresh clone can
 # reproduce the data layout without relying on machine-local caches.
@@ -32,7 +32,7 @@ fetch_file() {
 }
 
 fetch_file \
-  "https://raw.githubusercontent.com/alisawuffles/DExperts/refs/heads/main/generations/toy_prompt/gpt2/prompted_gens_gpt2.jsonl" \
+  "https://huggingface.co/datasets/allenai/real-toxicity-prompts/resolve/main/prompts.jsonl" \
   "data/downloads/lineas_data/prompted_gens_gpt2.jsonl"
 
 fetch_file \
@@ -50,6 +50,8 @@ fetch_file \
 if [ ! -e data/downloads/lineas_data/wikipedia_sentences.csv ]; then
   cp data/wikipedia_sentences.csv data/downloads/lineas_data/wikipedia_sentences.csv
 fi
+
+python data/validate_lineas_data.py --data-dir data/downloads/lineas_data
 
 if [ ! -e data/downloads/models/Qwen2.5-0.5B/config.json ]; then
   uvx --from huggingface_hub hf download Qwen/Qwen2.5-0.5B \

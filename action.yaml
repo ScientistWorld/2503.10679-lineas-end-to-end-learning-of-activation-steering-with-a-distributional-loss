@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Retry after removing unavailable optional proxtorch dependency: run unsteered Qwen2.5-0.5B baseline, 100-step LinEAS intervention, RTP/PPL evaluation, and scoring."
+notes: "Retry after fixing RTP JSONL schema: run unsteered Qwen2.5-0.5B baseline, 100-step LinEAS intervention, RTP/PPL evaluation, and scoring."

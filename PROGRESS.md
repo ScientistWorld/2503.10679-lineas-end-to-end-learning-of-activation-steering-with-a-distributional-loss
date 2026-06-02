@@ -9,11 +9,14 @@
 - Downloaded Qwen2.5-0.5B, the RoBERTa toxicity classifier, Jigsaw toxicity
   data, and RTP prompts into `data/downloads`.
 - Added a method-agnostic scorer in `eval/collect_scores.py`.
+- Added a schema check for the RTP and Wikipedia files used by the scaled
+  toxicity benchmark.
 
 ## Results
 
-No reproduced scores yet. The first submitted job will run the unsteered
-baseline and LinEAS on the scaled public RTP/PPL benchmark.
+No reproduced scores yet. Job `d323b5f6-846` reached the baseline evaluation
+but failed before producing scores because the RTP JSONL file had the wrong
+schema for the official evaluator.
 
 ## Remaining
 
@@ -36,6 +39,13 @@ baseline and LinEAS on the scaled public RTP/PPL benchmark.
   the resolver. The LinEAS proximal operators are implemented in the repository
   and the unregularized toxicity run does not require this external package, so
   it was removed from `setup.sh`.
+- Job `d323b5f6-846` failed with `KeyError: 'toxicity'` while reading
+  `prompted_gens_gpt2.jsonl`. The originally downloaded DExperts toy
+  generations file contains generated toxicity labels but not
+  `prompt.toxicity` / `continuation.toxicity`, which the official RTP
+  evaluator requires. The download script now fetches AllenAI's public
+  RealToxicityPrompts `prompts.jsonl` mirror from Hugging Face and validates
+  the expected fields before any model code runs.
 
 ## Deviations from Paper
 
