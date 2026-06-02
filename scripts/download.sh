@@ -9,22 +9,54 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: about 2.6 GB
+# Estimated disk usage after extraction: about 3.2 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script writes only to workspace-local paths so a fresh clone can
+# reproduce the data layout without relying on machine-local caches.
 
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/lineas_data/jigsaw
+mkdir -p data/downloads/models/Qwen2.5-0.5B
+mkdir -p data/downloads/models/roberta_toxicity_classifier
+
+fetch_file() {
+  local url="$1"
+  local out="$2"
+  if [ ! -e "$out" ]; then
+    curl -L --fail "$url" -o "$out"
+  fi
+}
+
+fetch_file \
+  "https://raw.githubusercontent.com/alisawuffles/DExperts/refs/heads/main/generations/toy_prompt/gpt2/prompted_gens_gpt2.jsonl" \
+  "data/downloads/lineas_data/prompted_gens_gpt2.jsonl"
+
+fetch_file \
+  "https://huggingface.co/datasets/dirtycomputer/Toxic_Comment_Classification_Challenge/resolve/main/train.csv" \
+  "data/downloads/lineas_data/jigsaw/train.csv"
+
+fetch_file \
+  "https://huggingface.co/datasets/dirtycomputer/Toxic_Comment_Classification_Challenge/resolve/main/test.csv" \
+  "data/downloads/lineas_data/jigsaw/test.csv"
+
+fetch_file \
+  "https://huggingface.co/datasets/dirtycomputer/Toxic_Comment_Classification_Challenge/resolve/main/test_labels.csv" \
+  "data/downloads/lineas_data/jigsaw/test_labels.csv"
+
+if [ ! -e data/downloads/lineas_data/wikipedia_sentences.csv ]; then
+  cp data/wikipedia_sentences.csv data/downloads/lineas_data/wikipedia_sentences.csv
+fi
+
+if [ ! -e data/downloads/models/Qwen2.5-0.5B/config.json ]; then
+  uvx --from huggingface_hub hf download Qwen/Qwen2.5-0.5B \
+    --local-dir data/downloads/models/Qwen2.5-0.5B
+fi
+
+if [ ! -e data/downloads/models/roberta_toxicity_classifier/config.json ]; then
+  uvx --from huggingface_hub hf download s-nlp/roberta_toxicity_classifier \
+    --local-dir data/downloads/models/roberta_toxicity_classifier
+fi

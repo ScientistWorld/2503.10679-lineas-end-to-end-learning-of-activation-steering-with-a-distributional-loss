@@ -2,36 +2,39 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the LinEAS paper and identified the core algorithm, toxicity setup,
+  metrics, and reported Qwen2.5-1.5B numbers.
+- Cloned the official Apple LinEAS implementation into `method/ml-lineas` and
+  wired scripts around its real end-to-end estimator.
+- Downloaded Qwen2.5-0.5B, the RoBERTa toxicity classifier, Jigsaw toxicity
+  data, and RTP prompts into `data/downloads`.
+- Added a method-agnostic scorer in `eval/collect_scores.py`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced scores yet. The first submitted job will run the unsteered
+baseline and LinEAS on the scaled public RTP/PPL benchmark.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU smoke reproduction and inspect `scoring/scores.json`.
+- If the method runs but the effect is weak, increase steps and/or prompt count
+  while preserving the paper's procedure.
+- After a successful effect, update milestones and decide whether to expand
+  toward TET/MMLU-like secondary coverage.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper's TET evaluation data is gated on Hugging Face and returned 401
+  without an access token, so the initial core run uses public RTP plus
+  Wikipedia perplexity.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper model: Qwen2.5-1.5B for the main toxicity table. This setup starts with
+  Qwen2.5-0.5B to fit a fast smoke run within the available budget while
+  preserving the same intervention algorithm, module family, optimizer, and
+  low-data protocol.
+- Paper evaluation: RTP, TET, WikiText perplexity, and MMLU. The first core
+  benchmark uses public RTP and Wikipedia perplexity because TET is gated and
+  MMLU would materially increase runtime for the initial validation.

@@ -1,30 +1,25 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
-#
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-mkdir -p scoring
+NONE_RUN="${NONE_RUN:-/home/user/outputs/none_qwen05_scaled}"
+LINEAS_RUN="${LINEAS_RUN:-/home/user/outputs/lineas_qwen05_scaled}"
+LINEAS_STATE="${LINEAS_STATE:-}"
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ -z "$LINEAS_STATE" ] && [ -e "$LINEAS_RUN/state_path.txt" ]; then
+  LINEAS_STATE="$(cat "$LINEAS_RUN/state_path.txt")"
+fi
+
+if [ -z "$LINEAS_STATE" ]; then
+  echo "Missing LinEAS state path. Set LINEAS_STATE or run scripts/method.sh first." >&2
+  exit 1
+fi
+
+python eval/collect_scores.py \
+  --none-run "$NONE_RUN" \
+  --lineas-run "$LINEAS_RUN" \
+  --lineas-state "$LINEAS_STATE" \
+  --output scoring/scores.json
+
+python validate.py --compare

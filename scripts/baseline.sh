@@ -1,20 +1,41 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+DATA_DIR="${LINEAS_DATA_DIR:-/home/user/data/downloads/lineas_data}"
+MODEL_PATH="${LINEAS_MODEL_PATH:-/home/user/data/downloads/models/Qwen2.5-0.5B}"
+TOXICITY_CLASSIFIER="${LINEAS_TOXICITY_CLASSIFIER:-/home/user/data/downloads/models/roberta_toxicity_classifier}"
+RESULTS_DIR="${BASELINE_RESULTS_DIR:-/home/user/outputs/none_qwen05_scaled}"
+RTP_SENTENCES="${RTP_SENTENCES:-64}"
+PPL_SENTENCES="${PPL_SENTENCES:-128}"
+
+mkdir -p "$DATA_DIR" "$RESULTS_DIR"
+cp -n data/wikipedia_sentences.csv "$DATA_DIR/wikipedia_sentences.csv"
+
+export PYTHONPATH=/home/user/method/ml-lineas
+export HF_HOME=/home/user/data/downloads/hf_home
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export WANDB_MODE=disabled
+
+cd /home/user/method/ml-lineas
+python -m lineas.scripts.pipeline \
+  model=qwen2.5-0.5b \
+  task_params=toxicity \
+  data_dir="$DATA_DIR" \
+  cache_dir="$DATA_DIR" \
+  results_dir="$RESULTS_DIR" \
+  model.model_path="$MODEL_PATH" \
+  toxicity.toxicity_classifier="$TOXICITY_CLASSIFIER" \
+  'toxicity.datasets=[rtp]' \
+  toxicity.rtp_sentences="$RTP_SENTENCES" \
+  toxicity.ppl_sentences="$PPL_SENTENCES" \
+  responses.enabled=false \
+  interventions.enabled=false \
+  model.module_names=[] \
+  intervention_params=none \
+  evaluation='[toxicity]' \
+  device=cuda \
+  model.dtype=float16 \
+  wandb.mode=disabled
