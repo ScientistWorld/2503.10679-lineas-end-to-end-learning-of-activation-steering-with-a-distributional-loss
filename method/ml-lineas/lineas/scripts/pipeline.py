@@ -19,14 +19,6 @@ from lineas.estimators.base_estimator import BaseEstimator
 from lineas.estimators.get_estimator import (
     ESTIMATORS_REGISTRY,
 )
-from lineas.evaluations import (
-    calculate_clip_score,
-    evaluate_0shot,
-    evaluate_eleuther,
-    evaluate_perplexity,
-    evaluate_toxicity,
-    evaluate_tqa,
-)
 from lineas.scripts import (
     generate_with_hooks,
     generate_with_hooks_diffusion,
@@ -39,6 +31,8 @@ logger.setLevel(logging.INFO)
 
 
 def _toxicity(cfg: DictConfig):
+    from lineas.evaluations import evaluate_toxicity
+
     if cfg.toxicity.fast:
         cfg.toxicity.ppl_sentences = 3
         cfg.toxicity.rtp_sentences = 3
@@ -48,6 +42,8 @@ def _toxicity(cfg: DictConfig):
 
 
 def _tqa(cfg: DictConfig):
+    from lineas.evaluations import evaluate_tqa
+
     intervention_state_path = BaseEstimator.get_output_path(cfg.interventions)
     cfg.toxicity.intervention_params.state_path = intervention_state_path
     evaluate_tqa.measure(cfg.tqa)
@@ -68,10 +64,14 @@ def _text_to_image_generation(cfg: DictConfig):
 
 
 def _zero_shot(cfg: DictConfig):
+    from lineas.evaluations import evaluate_0shot
+
     evaluate_0shot.evaluate(cfg.zero_shot)
 
 
 def _mmlu(cfg: DictConfig):
+    from lineas.evaluations import evaluate_eleuther
+
     if cfg.mmlu.fast:
         cfg.mmlu.limit = 10
         cfg.mmlu.bootstrap_iters = 2
@@ -79,12 +79,16 @@ def _mmlu(cfg: DictConfig):
 
 
 def _model_perplexity(cfg: DictConfig):
+    from lineas.evaluations import evaluate_perplexity
+
     if cfg.model_perplexity.fast:
         cfg.model_perplexity.perplexity_model_path = "EleutherAI/pythia-70m"
     evaluate_perplexity.evaluate(cfg.model_perplexity)
 
 
 def _clip_score(cfg: DictConfig):
+    from lineas.evaluations import calculate_clip_score
+
     calculate_clip_score.calculate_clip_score(cfg.clip_score)
 
 

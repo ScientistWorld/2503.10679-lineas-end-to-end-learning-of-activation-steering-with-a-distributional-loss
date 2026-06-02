@@ -28,6 +28,10 @@ baseline and LinEAS on the scaled public RTP/PPL benchmark.
 - The paper's TET evaluation data is gated on Hugging Face and returned 401
   without an access token, so the initial core run uses public RTP plus
   Wikipedia perplexity.
+- First environment setup attempt failed before job submission because
+  `lm-eval==0.4.9.1` conflicts with `datasets==4.1.1`. The current core run
+  does not use MMLU/Eleuther evaluation, so `lm-eval` was removed from
+  `setup.sh` and the optional evaluator import was made lazy.
 
 ## Deviations from Paper
 

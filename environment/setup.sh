@@ -28,7 +28,6 @@ uv pip install --system \
   einops==0.8.1 \
   gitpython==3.1.45 \
   hydra-core==1.3.2 \
-  lm-eval==0.4.9.1 \
   matplotlib==3.10.6 \
   natsort==8.4.0 \
   numpy==2.1.3 \
