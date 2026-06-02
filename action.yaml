@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Retry after removing unavailable optional proxtorch dependency: run unsteered Qwen2.5-0.5B baseline, 100-step LinEAS intervention, RTP/PPL evaluation, and scoring."
