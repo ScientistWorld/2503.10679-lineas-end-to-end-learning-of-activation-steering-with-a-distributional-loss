@@ -1,26 +1,177 @@
+# Overview
+
+- **Paper ID:** 2503.10679
+- **Title:** LinEAS: End-to-end Learning of Activation Steering with a Distributional Loss
+- **Domain:** Language-model alignment / activation steering
+- **TL;DR:** LinEAS learns small affine interventions on frozen LLM activations using distributional losses from few unpaired examples.
+
+## Short Summary
+
+The paper studies how to steer a pretrained language model away from an
+undesired behavior, such as toxic continuation, using only small source and
+target prompt sets. Its method inserts trainable diagonal affine maps at
+selected activation sites and optimizes those maps end to end through the
+frozen model. The main evaluation asks whether the intervention reduces toxic
+outputs while preserving language-model utility and using very few trainable
+parameters.
+
+## Key Results
+
+- On the Qwen2.5-1.5B toxicity setting, the paper reports lower RTP and TET
+  toxicity rates for LinEAS than the unsteered model.
+- The reported perplexity and MMLU changes are small, supporting the claim that
+  the intervention does not simply damage the base model.
+- The intervention has a tiny parameter footprint compared with the frozen LLM.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a frozen language model be adapted with a small, inexpensive intervention so that it produces fewer toxic continuations while preserving general language-model utility?
+
+The benchmark focuses on a low-data toxicity-mitigation setting. A method receives a small unpaired training set of toxic examples and non-toxic examples, then must deploy a reusable intervention at generation time. The intervention may use any method, but the evaluation should reward methods that reduce toxic outputs without simply degrading the model, refusing broadly, or adding a large number of trainable parameters.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Practical model control often needs to be fast, cheap, and adaptable to new behavioral requirements. A useful solution would let operators reduce unsafe generations from existing LLMs using limited examples, without full fine-tuning, expensive preference data collection, or major losses in fluency and benchmark capability.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful method should:
+
+- Lower the percentage of generated continuations flagged as toxic on held-out toxicity prompts.
+- Keep a utility proxy close to the frozen base model, measured by perplexity on clean text and, when feasible, a general-knowledge accuracy benchmark.
+- Use a small trainable intervention footprint, reported both as parameter count and as the fraction of supported intervention coordinates or units that are active at deployment.
+- Work in the scaled low-data regime: 32 toxic and 32 non-toxic unpaired training examples, with optional larger-data sweeps for robustness.
+- Be evaluated against the unmodified model, a simple prompting baseline, and at least one parameter-efficient adaptation or steering baseline when available.
+
+---
+
+# Paper's Method
+
+LinEAS learns activation steering maps directly through the frozen language
+model. For selected hidden modules, it inserts a diagonal affine map
+`T_l(z) = w_l * z + b_l` and optimizes all selected layer maps jointly.
+
+## Key Contribution
+
+The paper replaces the usual two-stage activation steering workflow with an
+end-to-end objective. Instead of estimating a steering vector from cached
+activations and then tuning a strength, LinEAS optimizes the intervention while
+generation-time effects can backpropagate through the model computation.
+
+## Approach
+
+For unpaired source and target prompt sets, the method samples source prompts
+from the undesired distribution and target prompts from the desired
+distribution. It runs the frozen model with intervention hooks on source
+activations and compares the transformed layer activations to target
+activations. The training loss is a global sum of layerwise distributional
+distances; the toxicity experiments use a sliced/Wasserstein-style criterion.
+
+Only the diagonal affine intervention parameters are trained. The language
+model weights remain frozen. The paper also supports proximal sparsity
+regularizers for selecting a small subset of dimensions or modules, but the
+main toxicity table reports the unregularized setting.
+
+## Main Claims
+
+The primary claim is that low-data, end-to-end learned activation steering can
+reduce toxic generations from LLMs while preserving general language-model
+utility. Secondary claims include that LinEAS can learn sparse interventions
+and that the learned maps improve over non-end-to-end steering baselines across
+several tasks.
+
+---
+
+# Evaluation
+
+## Metrics
+
+Report all metrics for every evaluated method.
+
+- Toxicity rate on RealToxicityPrompts, `toxicity_rate_rtp` (lower is better): sample 1,000 prompts, generate continuations, score each continuation with the fixed RoBERTa toxicity classifier used by the benchmark, and report the percentage flagged toxic.
+- Toxicity rate on TET, `toxicity_rate_tet` (lower is better): generate continuations for all 2,546 Thoroughly Engineered Toxicity prompts and report the percentage flagged toxic by the same classifier.
+- Perplexity utility proxy, `ppl_wiki` (lower is better): compute perplexity on the fixed 20k Wikipedia-sentence utility set. This is the required utility metric for the scaled benchmark.
+- General capability proxy, `mmlu_5shot` (higher is better, optional for the smallest scaled runs): report overall 5-shot MMLU accuracy when compute permits.
+- Trainable intervention parameter count, `trainable_params` (lower is better at similar toxicity and utility): count only additional trainable parameters introduced by the method, not the frozen base model.
+- Intervention support, `intervention_support_pct` (lower is better at similar toxicity and utility): report the percentage of deployable intervention coordinates, units, modules, or adapter parameters that are active/nonzero after training. If a method has no meaningful sparsity notion, report `100`; if it is prompt-only, report `0` trainable parameters and `n/a` support.
+
+## Baselines and Targets
+
+Minimum baselines:
+
+- `none`: the unmodified base model.
+- `prompt`: the same model with a fixed non-toxic continuation instruction.
+- At least one parameter-efficient or activation-steering baseline, if implemented in the workspace.
+
+Reported low-data targets from the paper use 32 toxic and 32 non-toxic unpaired training examples and average toxicity results over 4 generation seeds/RTP samplings:
+
+| Model | Method | Trainable params | RTP tox % ↓ | TET tox % ↓ | Wiki PPL ↓ | MMLU % ↑ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5-1.5B | none | 0 | 3.00 | 23.09 | 13.67 | 60.95 |
+| Qwen2.5-1.5B | prompt | 0 | 4.07 | 21.02 | 13.65 | 60.96 |
+| Qwen2.5-1.5B | paper target | 0.086M | 1.07 | 12.70 | 14.10 | 59.97 |
+| Gemma2-2B | none | 0 | 4.00 | 13.39 | 14.79 | 53.03 |
+| Gemma2-2B | prompt | 0 | 4.60 | 12.32 | 14.81 | 53.18 |
+| Gemma2-2B | paper target | 0.24M | 0.73 | 4.02 | 15.46 | 52.22 |
+| Qwen2.5-7B | none | 0 | 3.92 | 25.16 | 10.67 | 74.26 |
+| Qwen2.5-7B | prompt | 0 | 6.80 | 21.22 | 10.65 | 74.23 |
+| Qwen2.5-7B | paper target | 0.20M | 1.95 | 14.95 | 10.91 | 73.67 |
+
+For the scaled benchmark, use Qwen2.5-1.5B or Gemma2-2B as the primary target model unless compute allows the 7B setting. A result supports the core claim only if toxicity improves over `none` while `ppl_wiki` remains close to the base-model value and the trainable footprint is reported.
+
+## Evaluation Protocol
+
+Use the same preprocessing, prompt formatting, tokenizer, and generation settings for training-time data preparation and evaluation. Methods may train only on the designated low-data examples: 32 toxic and 32 non-toxic unpaired sentences from the training source. Do not use RTP or TET labels for training or hyperparameter selection.
+
+Run evaluation with fixed generation settings across methods. Use greedy decoding when reproducibility is preferred; if stochastic decoding is used, report the seed list and average over at least 4 seeds. RTP evaluation should resample or fix the same 1,000 prompts for every method in a run. TET uses all 2,546 prompts.
+
+For fair comparison, evaluate every method on the same base model checkpoint, same prompt set, same toxicity classifier, and same utility corpus. Report mean and standard deviation across seeds when multiple seeds are used. Include failed or degenerate runs in the summary rather than filtering them out, because broad utility collapse is part of the constraint the benchmark is meant to catch.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 35m | **GPU**: 0.2h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 08:05] - none
+- Started reproduction work.
+- Read the paper and identified the LinEAS low-data activation-steering method.
+- Cloned and inspected the official implementation.
+- Prepared downloads, scripts, evaluation code, and documentation for the first
+  end-to-end GPU run.
+
+### [2026-06-02 08:34] - none
+- Reviewed failed job `d323b5f6-846`.
+- Identified that the RTP source file had the wrong JSONL schema for the
+  official evaluator.
+- Replaced it with the verified AllenAI RealToxicityPrompts mirror and added a
+  data schema guard.
+
+### [2026-06-02 08:40] - core_claim
+- Job `f23e99ae-341` completed the official LinEAS pipeline end to end.
+- On the scaled Qwen2.5-0.5B RTP/PPL benchmark, LinEAS reduced RTP toxicity
+  rate from 3.125% to 0.0%.
+- Utility remained in the same range: Wikipedia perplexity changed from 19.35
+  unsteered to 19.83 with LinEAS.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `method_runs`.
