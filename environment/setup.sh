@@ -35,8 +35,8 @@ uv pip install --system \
   opencv-python-headless==4.12.0.88 \
   pandas==2.2.3 \
   peft==0.17.1 \
-  proxtorch==0.1.1 \
   python-dotenv==1.1.1 \
+  pyyaml==6.0.3 \
   requests==2.32.5 \
   safetensors==0.6.2 \
   scikit-learn==1.7.2 \

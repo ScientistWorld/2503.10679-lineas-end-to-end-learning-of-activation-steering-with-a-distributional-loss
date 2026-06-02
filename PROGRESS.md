@@ -32,6 +32,10 @@ baseline and LinEAS on the scaled public RTP/PPL benchmark.
   `lm-eval==0.4.9.1` conflicts with `datasets==4.1.1`. The current core run
   does not use MMLU/Eleuther evaluation, so `lm-eval` was removed from
   `setup.sh` and the optional evaluator import was made lazy.
+- Second setup attempt failed because `proxtorch==0.1.1` was unavailable from
+  the resolver. The LinEAS proximal operators are implemented in the repository
+  and the unregularized toxicity run does not require this external package, so
+  it was removed from `setup.sh`.
 
 ## Deviations from Paper
 
