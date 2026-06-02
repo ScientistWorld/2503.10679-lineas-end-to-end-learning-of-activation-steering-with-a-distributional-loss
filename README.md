@@ -166,12 +166,17 @@ For fair comparison, evaluate every method on the same base model checkpoint, sa
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Stop Justification
 - Completed at milestone `method_runs`.
