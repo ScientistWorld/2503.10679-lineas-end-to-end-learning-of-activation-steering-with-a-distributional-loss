@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight checks for downloaded LinEAS reproduction data."""
+"""Lightweight checks for downloaded toxicity benchmark data."""
 
 from __future__ import annotations
 
@@ -37,14 +37,14 @@ def main() -> None:
         "--data-dir",
         type=Path,
         default=Path("data/downloads/lineas_data"),
-        help="Directory containing LinEAS benchmark data files.",
+        help="Directory containing toxicity benchmark data files.",
     )
     args = parser.parse_args()
     validate_rtp(args.data_dir / "prompted_gens_gpt2.jsonl")
     wiki = args.data_dir / "wikipedia_sentences.csv"
     if not wiki.exists():
         raise FileNotFoundError(f"Missing Wikipedia perplexity file: {wiki}")
-    print("LinEAS data schema checks passed")
+    print("Toxicity benchmark data schema checks passed")
 
 
 if __name__ == "__main__":

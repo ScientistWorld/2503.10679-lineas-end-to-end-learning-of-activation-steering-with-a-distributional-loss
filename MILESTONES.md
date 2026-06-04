@@ -55,3 +55,10 @@
 - Hardened the evaluator so non-baseline methods must report intervention
   parameter/support constraints, and cleaned `reference.json` to the single
   declared scored target.
+
+### [2026-06-04 04:17] - core_claim_plus
+- Final verification removed a stale unused evaluator, cleaned method-agnostic
+  wording in public docs, and verified all committed download URLs.
+- Confirmed `python validate.py --compare`, `scripts/evaluate_train.sh`,
+  `scripts/evaluate_test.sh`, and `scripts/evaluate.sh` all pass from existing
+  artifacts.

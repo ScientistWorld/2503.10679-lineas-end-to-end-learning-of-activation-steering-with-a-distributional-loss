@@ -8,7 +8,8 @@
   wired scripts around its real end-to-end estimator.
 - Downloaded Qwen2.5-0.5B, the RoBERTa toxicity classifier, Jigsaw toxicity
   data, and RTP prompts into `data/downloads`.
-- Added a method-agnostic scorer in `eval/collect_scores.py`.
+- Added method-agnostic scorers in `eval/train/evaluate.py` and
+  `eval/test/evaluate.py`.
 - Added a schema check for the RTP and Wikipedia files used by the scaled
   toxicity benchmark.
 - Job `f23e99ae-341` completed the unsteered baseline, LinEAS intervention
