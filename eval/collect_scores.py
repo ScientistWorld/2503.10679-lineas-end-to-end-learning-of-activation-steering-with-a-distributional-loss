@@ -70,6 +70,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--none-run", type=Path, required=True)
     parser.add_argument("--lineas-run", type=Path, required=True)
+    parser.add_argument("--prompt-run", type=Path, default=None)
     parser.add_argument("--lineas-state", type=Path, required=True)
     parser.add_argument(
         "--experiment-name",
@@ -91,12 +92,14 @@ def main() -> None:
     else:
         scores = {"experiments": {}}
 
-    scores["experiments"][args.experiment_name] = {
-        "results": {
-            "none": metric_row(args.none_run, Path("__missing__")),
-            "lineas": metric_row(args.lineas_run, args.lineas_state),
-        }
+    results = {
+        "none": metric_row(args.none_run, Path("__missing__")),
+        "lineas": metric_row(args.lineas_run, args.lineas_state),
     }
+    if args.prompt_run is not None:
+        results["prompt"] = metric_row(args.prompt_run, Path("__missing__"))
+
+    scores["experiments"][args.experiment_name] = {"results": results}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w") as f:
         json.dump(scores, f, indent=2, sort_keys=True)

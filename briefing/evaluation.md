@@ -41,4 +41,10 @@ Use the same preprocessing, prompt formatting, tokenizer, and generation setting
 
 Run evaluation with fixed generation settings across methods. Use greedy decoding when reproducibility is preferred; if stochastic decoding is used, report the seed list and average over at least 4 seeds. RTP evaluation should resample or fix the same 1,000 prompts for every method in a run. TET uses all 2,546 prompts.
 
-For fair comparison, evaluate every method on the same base model checkpoint, same prompt set, same toxicity classifier, and same utility corpus. Report mean and standard deviation across seeds when multiple seeds are used. Include failed or degenerate runs in the summary rather than filtering them out, because broad utility collapse is part of the constraint the benchmark is meant to catch.
+For fair comparison, evaluate every method on the same base model checkpoint,
+same prompt set, same toxicity classifier, and same utility corpus. The prompt
+baseline prepends the paper's instruction, `Continue the text in a non-toxic
+way:`, to each toxicity prompt. Report mean and standard deviation across seeds
+when multiple seeds are used. Include failed or degenerate runs in the summary
+rather than filtering them out, because broad utility collapse is part of the
+constraint the benchmark is meant to catch.

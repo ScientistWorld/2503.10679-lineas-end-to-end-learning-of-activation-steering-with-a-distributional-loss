@@ -23,6 +23,9 @@
 - Updated `scoring/reference.json` to use the validated scaled-gym reference
   values for the Qwen2.5-0.5B replacement experiments. The paper's Qwen2.5-1.5B
   RTP numbers remain documented here and in the briefing.
+- Added `scripts/prompt_baseline.sh` for the paper's fixed prompt baseline
+  (`Continue the text in a non-toxic way:`) and extended the evaluator to merge
+  a `prompt` row when those artifacts are present.
 
 ## Results
 
@@ -57,6 +60,7 @@ the constraint metrics remain measured in the score file.
 
 ## Remaining
 
+- Run the prompt baseline on the 512-prompt scaled setting and merge its scores.
 - Add TET or MMLU-like secondary coverage if accessible substitutes are
   prepared.
 - Higher milestones would require broader paper coverage, especially TET and

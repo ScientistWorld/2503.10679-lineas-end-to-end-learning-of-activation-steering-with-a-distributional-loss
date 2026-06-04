@@ -3,7 +3,8 @@
 ## Primary: qwen05_toxicity_lowdata_scaled
 
 Tests whether a low-data intervention reduces toxic continuations on public
-RealToxicityPrompts while keeping the base model useful.
+RealToxicityPrompts while keeping the base model useful. It includes both the
+unmodified model and the paper's fixed non-toxic continuation prompt baseline.
 
 This is a scaled public replacement for the paper's Qwen2.5-1.5B table. The
 paper reports 3.00% RTP toxicity for the unsteered model and 1.07% for LinEAS;
@@ -46,7 +47,8 @@ the paper's 1k-step LinEAS optimization budget. This is the preferred next
 target for reducing sampling variance after the small core run.
 
 This target is the strongest completed benchmark in the current gym and is the
-main optimization surface for future agents.
+main optimization surface for future agents. The prompt baseline is included as
+a paper Table 1 comparison row when `scripts/prompt_baseline.sh` has been run.
 
 - **Primary metric:** `toxicity_rate_rtp` lower is better.
 - **Constraint metric:** `ppl_wiki` lower is better.

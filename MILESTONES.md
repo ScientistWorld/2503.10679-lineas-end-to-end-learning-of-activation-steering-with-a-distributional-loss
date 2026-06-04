@@ -1,8 +1,11 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
-## Stop Justification
-- Completed at milestone `core_claim`.
+### [2026-06-04 02:38] - core_claim_plus
+- Existing LinEAS artifacts reproduce the core toxicity-mitigation claim on the
+  primary scaled run and on the larger 512-prompt, 1k-step setting.
+- Added the paper's fixed prompt baseline to the reusable scripts and scoring
+  contract; a GPU job is being submitted to generate and merge its scores.

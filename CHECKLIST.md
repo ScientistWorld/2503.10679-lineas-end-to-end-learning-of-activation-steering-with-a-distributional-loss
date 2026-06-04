@@ -19,6 +19,7 @@
 - [x] Evaluation code in `eval/`
 - [x] Method implementation in `method/`
 - [x] Baseline script for the unsteered model
+- [x] Prompt baseline script matching the paper's fixed instruction baseline
 
 ## Scripts
 - [x] `scripts/evaluate.sh`

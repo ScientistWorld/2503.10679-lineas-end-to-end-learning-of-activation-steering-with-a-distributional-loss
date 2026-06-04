@@ -4,9 +4,10 @@
 
 This experiment evaluates the paper's central low-data toxicity-mitigation
 claim on a scaled public setup. It compares an unmodified small language model
-against a candidate intervention using the same public toxicity prompt pool and
-a Wikipedia perplexity utility check. The purpose is to measure whether toxicity
-falls without an unacceptable utility or parameter-cost tradeoff.
+and the paper's fixed non-toxic continuation prompt against a candidate
+intervention using the same public toxicity prompt pool and a Wikipedia
+perplexity utility check. The purpose is to measure whether toxicity falls
+without an unacceptable utility or parameter-cost tradeoff.
 
 The published Qwen2.5-1.5B values are documented in the briefing and progress
 files; this experiment's reference row is calibrated to the shipped
