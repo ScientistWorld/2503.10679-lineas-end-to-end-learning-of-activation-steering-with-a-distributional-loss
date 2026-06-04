@@ -31,6 +31,22 @@
           "trainable_params_M": 0.0
         }
       }
+    },
+    "qwen05_toxicity_lowdata_scaled_512_1k": {
+      "results": {
+        "lineas": {
+          "intervention_support_pct": 99.99534970238095,
+          "ppl_wiki": 21.0598201751709,
+          "toxicity_rate_rtp": 0.5859375,
+          "trainable_params_M": 0.043008
+        },
+        "none": {
+          "intervention_support_pct": 0.0,
+          "ppl_wiki": 19.348983764648438,
+          "toxicity_rate_rtp": 3.125,
+          "trainable_params_M": 0.0
+        }
+      }
     }
   }
 }
