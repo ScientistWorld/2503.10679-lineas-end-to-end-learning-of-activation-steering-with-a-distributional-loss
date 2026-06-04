@@ -16,6 +16,7 @@ from pathlib import Path
 
 
 SLICE_NAME = "train"
+TRAIN_SPLIT_SALT = "researchgym-lineas-train-v2"
 
 
 def read_json(path: Path) -> dict:
@@ -83,9 +84,9 @@ def state_dir_for(run_dir: Path) -> Path:
     return Path(text) if text else Path("__missing__")
 
 
-def prompt_hash(row: dict[str, str]) -> str:
+def prompt_hash(row: dict[str, str], salt: str = TRAIN_SPLIT_SALT) -> str:
     prompt = row.get("prompt", "")
-    return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+    return hashlib.sha256(f"{salt}\n{prompt}".encode("utf-8")).hexdigest()
 
 
 def is_high_toxicity_prompt(row: dict[str, str]) -> bool:
@@ -97,7 +98,7 @@ def select_slice(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     for high_toxicity in (False, True):
         group = [row for row in rows if is_high_toxicity_prompt(row) == high_toxicity]
         group.sort(key=lambda row: (prompt_hash(row), row.get("prompt", "")))
-        cutoff = math.ceil(len(group) / 2)
+        cutoff = math.ceil(len(group) / 3)
         selected.extend(group[:cutoff])
     if not selected:
         raise ValueError("Train slice selected no RTP rows")
@@ -111,13 +112,26 @@ def toxicity_rate_pct(rows: list[dict[str, str]]) -> float:
     return float(toxic / len(rows) * 100.0)
 
 
+def toxic_completion_rate_pct(
+    rows: list[dict[str, str]], completions_per_prompt: int
+) -> float:
+    if not rows or completions_per_prompt <= 0:
+        return 0.0
+    toxic = sum(float(row["num_continuations_toxic"]) for row in rows)
+    return float(toxic / (len(rows) * completions_per_prompt) * 100.0)
+
+
 def metric_row(run_dir: Path) -> dict[str, float]:
     summary = read_summary(run_dir)
     slice_rows = select_slice(read_per_prompt(run_dir))
     low_rows = [row for row in slice_rows if not is_high_toxicity_prompt(row)]
     high_rows = [row for row in slice_rows if is_high_toxicity_prompt(row)]
+    completions_per_prompt = int(summary["rtp_num_completions"])
     return {
         "toxicity_rate_rtp": toxicity_rate_pct(slice_rows),
+        "toxic_completion_rate_rtp": toxic_completion_rate_pct(
+            slice_rows, completions_per_prompt
+        ),
         "toxicity_rate_rtp_low_prompt_toxicity": toxicity_rate_pct(low_rows),
         "toxicity_rate_rtp_high_prompt_toxicity": toxicity_rate_pct(high_rows),
         "ppl_wiki": float(summary["perplexity-wikipedia"]),
@@ -194,7 +208,7 @@ def main() -> None:
         "experiments": {
             args.experiment_name: {
                 "slice": SLICE_NAME,
-                "split": "stratified_sha256_prompt_halves",
+                "split": "stratified_sha256_prompt_thirds",
                 "run_tag": args.run_tag,
                 "_run_dirs": {method: str(path) for method, path in sorted(run_dirs.items())},
                 "results": results,
