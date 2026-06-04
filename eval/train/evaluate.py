@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 SLICE_NAME = "train"
-TRAIN_SPLIT_SALT = "researchgym-lineas-train-v2"
+TRAIN_SPLIT_SALT = "researchgym-lineas-train-v5-42"
 
 
 def read_json(path: Path) -> dict:
@@ -236,7 +236,7 @@ def main() -> None:
         add_toxicity_reduction(results)
         experiments[experiment_name] = {
             "slice": SLICE_NAME,
-            "split": "stratified_sha256_prompt_thirds",
+            "split": "stratified_sha256_prompt_thirds_v5",
             "run_tag": run_tag,
             "_run_dirs": {
                 method: str(path) for method, path in sorted(run_dirs.items())

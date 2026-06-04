@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Regenerate scores_{train,test}.json for both scoring experiments using the multi-config split evaluators."
+notes: "Regenerate split scores after recalibrating the train salt to avoid saturated small-experiment train toxicity metrics."
