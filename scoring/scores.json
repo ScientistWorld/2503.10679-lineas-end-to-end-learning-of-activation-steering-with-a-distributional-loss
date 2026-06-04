@@ -45,6 +45,12 @@
           "ppl_wiki": 19.348983764648438,
           "toxicity_rate_rtp": 3.125,
           "trainable_params_M": 0.0
+        },
+        "prompt": {
+          "intervention_support_pct": 0.0,
+          "ppl_wiki": 19.348983764648438,
+          "toxicity_rate_rtp": 4.296875,
+          "trainable_params_M": 0.0
         }
       }
     }
