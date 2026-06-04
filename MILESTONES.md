@@ -10,4 +10,4 @@
 - The unsteered baseline artifact scores 3.125% RTP toxicity on the core public RTP subset, demonstrating the intervention reduces toxic continuations in the scaled setting.
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
