@@ -28,3 +28,9 @@
   reported benefit metric.
 - Removed the 128-prompt zero-baseline diagnostic slice from the scored target
   set so every listed target has a meaningful baseline and matching score row.
+
+### [2026-06-04 03:40] - core_claim_plus
+- Regenerated `scoring/scores.json` from the held-out evaluator so the final
+  score file includes all declared RTP benefit and constraint metrics.
+- Added a lightweight parameter-count fallback for local artifact-only
+  evaluation when torch is unavailable outside the compute container.

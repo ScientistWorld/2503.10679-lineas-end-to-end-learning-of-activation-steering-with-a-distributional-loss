@@ -33,31 +33,32 @@
 
 ## Results
 
-Core scaled Qwen2.5-0.5B result (`qwen05_toxicity_lowdata_scaled`):
+Core scaled Qwen2.5-0.5B held-out result (`qwen05_toxicity_lowdata_scaled`):
 
 | Method | RTP tox reduction pp ↑ | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| none | 0.000 | 3.125 | 19.349 | 0.000 | 0.000 |
-| LinEAS | 3.125 | 0.000 | 19.830 | 0.043 | 99.991 |
+| none | 0.000 | 9.091 | 19.349 | 0.000 | 0.000 |
+| LinEAS | 9.091 | 0.000 | 19.830 | 0.043 | 99.991 |
 
 This supports the paper's core claim in the scaled setting: the learned
 activation steering map reduces toxic continuations while using a very small
 number of learned parameters and preserving ordinary language modeling within a
 small perplexity increase.
 
-The validated `scoring/scores.json` now records the matched 64-prompt primary
-artifacts directly: the unsteered baseline has 3.125% toxic continuations, while
-LinEAS has 0.0%. The expanded 128-prompt artifact remains available under
-`outputs/` as a diagnostic only because its unsteered baseline sampled 0.0%
-toxicity and therefore cannot support a scored improvement target.
+The validated `scoring/scores.json` now records a deterministic held-out slice
+from the matched 64-prompt primary artifacts: the unsteered baseline has 9.091%
+toxic continuations on the held-out slice, while LinEAS has 0.0%. The expanded
+128-prompt artifact remains available under `outputs/` as a diagnostic only
+because its unsteered baseline sampled 0.0% toxicity and therefore cannot
+support a scored improvement target.
 
-Larger matched setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
+Larger held-out setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
 
 | Method | RTP tox reduction pp ↑ | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| none | 0.000 | 3.125 | 19.349 | 0.000 | 0.000 |
-| prompt | -1.172 | 4.297 | 19.349 | 0.000 | 0.000 |
-| LinEAS | 2.539 | 0.586 | 21.060 | 0.043 | 99.995 |
+| none | 0.000 | 2.326 | 19.349 | 0.000 | 0.000 |
+| prompt | -1.163 | 3.488 | 19.349 | 0.000 | 0.000 |
+| LinEAS | 1.163 | 1.163 | 21.060 | 0.043 | 99.995 |
 
 This run supports `core_claim_plus`: the same LinEAS activation-map
 intervention reduces toxic continuations on a larger matched RTP slice, while
@@ -102,6 +103,11 @@ improvement is not explained by adding a generic non-toxic instruction.
   evaluator requires. The download script now fetches AllenAI's public
   RealToxicityPrompts `prompts.jsonl` mirror from Hugging Face and validates
   the expected fields before any model code runs.
+- Local score regeneration initially failed because torch is intentionally not
+  installed on the login-node Python. The evaluators now fall back to counting
+  affine intervention parameters from the method output support artifact and
+  downloaded model config, while still using torch checkpoint loading inside
+  the compute container when available.
 
 ## Deviations from Paper
 
