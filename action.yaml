@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Hidden salted third split on the supported 512/1k RTP artifact; 24 train metrics and 24 test metrics; train/test primary gap appears on prompt baseline while lineas remains stable; smaller artifact omitted because only two toxic events made its primary split degenerate."
