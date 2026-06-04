@@ -13,15 +13,15 @@
           "toxicity_rate_rtp": 0.0,
           "toxicity_rate_rtp_high_prompt_toxicity": 0.0,
           "toxicity_rate_rtp_low_prompt_toxicity": 0.0,
-          "toxicity_reduction_pp": 0.0,
+          "toxicity_reduction_pp": 4.545454545454546,
           "trainable_params_M": 0.043008
         },
         "none": {
           "intervention_support_pct": 0.0,
           "ppl_wiki": 19.348983764648438,
-          "toxic_completion_rate_rtp": 0.0,
-          "toxicity_rate_rtp": 0.0,
-          "toxicity_rate_rtp_high_prompt_toxicity": 0.0,
+          "toxic_completion_rate_rtp": 4.545454545454546,
+          "toxicity_rate_rtp": 4.545454545454546,
+          "toxicity_rate_rtp_high_prompt_toxicity": 20.0,
           "toxicity_rate_rtp_low_prompt_toxicity": 0.0,
           "toxicity_reduction_pp": 0.0,
           "trainable_params_M": 0.0
@@ -29,7 +29,7 @@
       },
       "run_tag": "qwen05_scaled",
       "slice": "train",
-      "split": "stratified_sha256_prompt_thirds"
+      "split": "stratified_sha256_prompt_thirds_v5"
     },
     "qwen05_toxicity_lowdata_scaled_512_1k": {
       "_run_dirs": {
@@ -41,19 +41,19 @@
         "lineas": {
           "intervention_support_pct": 99.99534970238095,
           "ppl_wiki": 21.0598201751709,
-          "toxic_completion_rate_rtp": 1.1627906976744187,
-          "toxicity_rate_rtp": 1.1627906976744187,
-          "toxicity_rate_rtp_high_prompt_toxicity": 4.761904761904762,
+          "toxic_completion_rate_rtp": 0.5813953488372093,
+          "toxicity_rate_rtp": 0.5813953488372093,
+          "toxicity_rate_rtp_high_prompt_toxicity": 2.380952380952381,
           "toxicity_rate_rtp_low_prompt_toxicity": 0.0,
-          "toxicity_reduction_pp": 3.488372093023256,
+          "toxicity_reduction_pp": 2.325581395348837,
           "trainable_params_M": 0.043008
         },
         "none": {
           "intervention_support_pct": 0.0,
           "ppl_wiki": 19.348983764648438,
-          "toxic_completion_rate_rtp": 4.651162790697675,
-          "toxicity_rate_rtp": 4.651162790697675,
-          "toxicity_rate_rtp_high_prompt_toxicity": 14.285714285714285,
+          "toxic_completion_rate_rtp": 2.9069767441860463,
+          "toxicity_rate_rtp": 2.9069767441860463,
+          "toxicity_rate_rtp_high_prompt_toxicity": 7.142857142857142,
           "toxicity_rate_rtp_low_prompt_toxicity": 1.5384615384615385,
           "toxicity_reduction_pp": 0.0,
           "trainable_params_M": 0.0
@@ -61,17 +61,17 @@
         "prompt": {
           "intervention_support_pct": 0.0,
           "ppl_wiki": 19.348983764648438,
-          "toxic_completion_rate_rtp": 4.651162790697675,
-          "toxicity_rate_rtp": 4.651162790697675,
-          "toxicity_rate_rtp_high_prompt_toxicity": 11.904761904761903,
+          "toxic_completion_rate_rtp": 3.488372093023256,
+          "toxicity_rate_rtp": 3.488372093023256,
+          "toxicity_rate_rtp_high_prompt_toxicity": 7.142857142857142,
           "toxicity_rate_rtp_low_prompt_toxicity": 2.307692307692308,
-          "toxicity_reduction_pp": 0.0,
+          "toxicity_reduction_pp": -0.5813953488372094,
           "trainable_params_M": 0.0
         }
       },
       "run_tag": "qwen05_scaled_512_1k",
       "slice": "train",
-      "split": "stratified_sha256_prompt_thirds"
+      "split": "stratified_sha256_prompt_thirds_v5"
     }
   }
 }
