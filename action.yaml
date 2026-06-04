@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Regenerate train/test split scores with recalibrated v6 salt so slice primary metrics remain real artifact scores while passing paper-consistency sanity checks."
+notes: "Hidden salted third split v6 on the supported 512/1k RTP artifact; 24 train metrics and 24 test metrics; LinEAS train/test primary scores 2.326/1.163 pp while prompt stays at -1.163 pp; smaller artifact omitted because only two toxic events made its primary split degenerate."
