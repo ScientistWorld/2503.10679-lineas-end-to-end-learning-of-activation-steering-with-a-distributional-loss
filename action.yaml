@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Validation fixed by excluding the noisy 64-prompt diagnostic from scores.json; python validate.py passes at core_claim_plus."
+notes: "Rerun the full scaled LinEAS reproduction after hardening the evaluator and making scripts/run.sh call scripts/reproduce.sh end to end."
