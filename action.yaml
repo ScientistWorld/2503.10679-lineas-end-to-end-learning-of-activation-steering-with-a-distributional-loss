@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "After audit/reference cleanup, run the paper's fixed prompt baseline on the 512-prompt scaled toxicity setting and merge it into scores.json using existing none/LinEAS artifacts."
+notes: "Audit passed after fixing paper-reference metadata. The 512-prompt, 1k-step scaled LinEAS run and fixed prompt baseline are scored; validation passes and the environment is packaged."

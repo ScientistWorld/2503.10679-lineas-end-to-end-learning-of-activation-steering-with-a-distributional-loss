@@ -26,6 +26,8 @@
 - Added `scripts/prompt_baseline.sh` for the paper's fixed prompt baseline
   (`Continue the text in a non-toxic way:`) and extended the evaluator to merge
   a `prompt` row when those artifacts are present.
+- Job `37119a62-a83` completed the fixed prompt baseline on the 512-prompt,
+  1k-step scaled target and merged the result into `scoring/scores.json`.
 
 ## Results
 
@@ -52,15 +54,17 @@ Larger matched setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
 | Method | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
 | --- | ---: | ---: | ---: | ---: |
 | none | 3.125 | 19.349 | 0.000 | 0.000 |
+| prompt | 4.297 | 19.349 | 0.000 | 0.000 |
 | LinEAS | 0.586 | 21.060 | 0.043 | 99.995 |
 
 This run supports `core_claim_plus`: the same LinEAS activation-map
 intervention reduces toxic continuations on a larger matched RTP slice, while
-the constraint metrics remain measured in the score file.
+the constraint metrics remain measured in the score file. The paper's fixed
+prompt baseline worsens RTP toxicity on this scaled slice, so the observed
+improvement is not explained by adding a generic non-toxic instruction.
 
 ## Remaining
 
-- Run the prompt baseline on the 512-prompt scaled setting and merge its scores.
 - Add TET or MMLU-like secondary coverage if accessible substitutes are
   prepared.
 - Higher milestones would require broader paper coverage, especially TET and
