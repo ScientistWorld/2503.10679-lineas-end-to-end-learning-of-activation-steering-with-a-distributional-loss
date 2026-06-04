@@ -9,10 +9,9 @@ importing method code.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
-
-import pandas as pd
 
 
 def read_summary(run_dir: Path) -> dict[str, float]:
@@ -27,10 +26,14 @@ def read_support(run_dir: Path) -> float:
     support_path = run_dir / "module_support.csv"
     if not support_path.exists():
         return 0.0
-    df = pd.read_csv(support_path)
-    if "support" not in df:
+    with support_path.open(newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames or "support" not in reader.fieldnames:
+            return 100.0
+        values = [float(row["support"]) for row in reader if row.get("support")]
+    if not values:
         return 100.0
-    return float(df["support"].mean() * 100.0)
+    return float(sum(values) / len(values) * 100.0)
 
 
 def count_intervention_params(state_dir: Path) -> int:
@@ -38,8 +41,10 @@ def count_intervention_params(state_dir: Path) -> int:
         return 0
     try:
         import torch
-    except Exception:
-        return 0
+    except Exception as exc:
+        raise RuntimeError(
+            "torch is required to count parameters in intervention checkpoints"
+        ) from exc
 
     total = 0
     for path in state_dir.rglob("*.statedict"):

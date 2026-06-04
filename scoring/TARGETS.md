@@ -30,3 +30,16 @@ not just an artifact of a small prompt slice.
 - **How to run:** set `RUN_TAG=qwen05_scaled_128`,
   `EXPERIMENT_NAME=qwen05_toxicity_lowdata_scaled_128`, and
   `MERGE_SCORES=1`, then run the standard scripts.
+
+## Expansion: qwen05_toxicity_lowdata_scaled_512_1k
+
+Tests the same scaled toxicity-mitigation objective with a larger RTP slice and
+the paper's 1k-step LinEAS optimization budget. This is the preferred next
+target for reducing sampling variance after the small core run.
+
+- **Primary metric:** `toxicity_rate_rtp` lower is better.
+- **Constraint metric:** `ppl_wiki` lower is better.
+- **Constraint metric:** `trainable_params_M` lower is better.
+- **Constraint metric:** `intervention_support_pct` lower is better for sparse
+  variants and documents support for unregularized runs.
+- **How to run:** `bash scripts/run.sh` with the default settings.

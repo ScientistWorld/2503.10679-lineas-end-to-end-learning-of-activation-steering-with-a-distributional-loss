@@ -14,6 +14,10 @@
 - Job `f23e99ae-341` completed the unsteered baseline, LinEAS intervention
   learning, RTP evaluation, Wikipedia perplexity evaluation, and score
   collection.
+- Corrected `scoring/scores.json` so the primary run reads directly from its
+  matching artifacts. The primary LinEAS run has 0 toxic continuations on 64 RTP
+  prompts; the `_128` run is retained as a diagnostic but does not currently
+  support a higher milestone because the baseline sampled zero toxic outputs.
 
 ## Results
 
@@ -38,6 +42,8 @@ same trained intervention state.
 
 - Run a larger matched-prompt baseline/LinEAS evaluation if budget permits to
   reduce sampling variance in RTP toxicity estimates.
+- Submitted target: `qwen05_toxicity_lowdata_scaled_512_1k`, using 512 RTP
+  prompts, 512 Wikipedia sentences, and 1k LinEAS optimization steps.
 - Add TET or MMLU-like secondary coverage if accessible substitutes are
   prepared.
 - After a successful effect, update milestones and decide whether to expand

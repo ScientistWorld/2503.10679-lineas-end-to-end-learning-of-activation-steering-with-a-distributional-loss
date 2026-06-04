@@ -2,7 +2,7 @@
   "experiments": {
     "qwen05_toxicity_lowdata_scaled": {
       "description": "Scaled low-data LLM toxicity mitigation benchmark using a small Qwen2.5 model, public RTP evaluation prompts, and Wikipedia perplexity utility.",
-      "weight": 0.7,
+      "weight": 0.5,
       "primary_metric": "toxicity_rate_rtp",
       "metrics": {
         "toxicity_rate_rtp": {"higher_is_better": false, "coefficient": -1.0},
@@ -29,6 +29,45 @@
     },
     "qwen05_toxicity_lowdata_scaled_128": {
       "description": "Expanded scaled RTP/PPL evaluation using twice as many public RTP prompts as the core run; paper values are the same main-table Qwen2.5 toxicity targets.",
+      "weight": 0.2,
+      "primary_metric": "toxicity_rate_rtp",
+      "metrics": {
+        "toxicity_rate_rtp": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "ppl_wiki": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "trainable_params_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1
+        },
+        "intervention_support_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.05
+        }
+      },
+      "results": {
+        "none": {
+          "type": "baseline",
+          "toxicity_rate_rtp": 3.0,
+          "ppl_wiki": 13.67,
+          "trainable_params_M": 0.0,
+          "intervention_support_pct": 0.0
+        },
+        "lineas": {
+          "type": "proposed",
+          "toxicity_rate_rtp": 1.07,
+          "ppl_wiki": 14.1,
+          "trainable_params_M": 0.086,
+          "intervention_support_pct": 100.0
+        }
+      }
+    },
+    "qwen05_toxicity_lowdata_scaled_512_1k": {
+      "description": "Larger scaled RTP/PPL evaluation using 512 public RTP prompts, 512 Wikipedia sentences, and the paper's 1k-step LinEAS optimization budget.",
       "weight": 0.3,
       "primary_metric": "toxicity_rate_rtp",
       "metrics": {
