@@ -24,6 +24,7 @@ CONSTRAINT_METRIC_KEYS = (
     "trainable_params_M",
     "intervention_support_pct",
 )
+BASELINE_METHODS = {"none", "prompt"}
 
 
 def read_json(path: Path) -> dict:
@@ -117,6 +118,31 @@ def state_dir_for(run_dir: Path) -> Path:
     return Path(text) if text else Path("__missing__")
 
 
+def has_countable_intervention_artifacts(run_dir: Path) -> bool:
+    return state_dir_for(run_dir).exists() and (run_dir / "module_support.csv").exists()
+
+
+def require_nonbaseline_constraints(
+    method_name: str,
+    run_dir: Path,
+    method_metrics: dict[str, float],
+    constraint_values: dict[str, float] | None,
+) -> None:
+    if method_name in BASELINE_METHODS:
+        return
+    required = {"trainable_params_M", "intervention_support_pct"}
+    if constraint_values and required.issubset(constraint_values):
+        return
+    if required.issubset(method_metrics) or has_countable_intervention_artifacts(run_dir):
+        return
+    raise FileNotFoundError(
+        f"Non-baseline method {method_name!r} must provide constraint artifacts: "
+        f"either train-slice constraints, {run_dir / 'method_metrics.json'} with "
+        "trainable_params_M and intervention_support_pct, or state_path.txt plus "
+        "module_support.csv."
+    )
+
+
 def prompt_hash(row: dict[str, str], salt: str) -> str:
     prompt = row.get("prompt", "")
     return hashlib.sha256(f"{salt}\n{prompt}".encode("utf-8")).hexdigest()
@@ -162,9 +188,13 @@ def toxic_completion_rate_pct(
 
 
 def metric_row(
-    run_dir: Path, constraint_values: dict[str, float] | None = None
+    method_name: str, run_dir: Path, constraint_values: dict[str, float] | None = None
 ) -> dict[str, float]:
     summary = read_summary(run_dir)
+    method_metrics = read_method_metrics(run_dir)
+    require_nonbaseline_constraints(
+        method_name, run_dir, method_metrics, constraint_values
+    )
     slice_rows = select_slice(read_per_prompt(run_dir))
     low_rows = [row for row in slice_rows if not is_high_toxicity_prompt(row)]
     high_rows = [row for row in slice_rows if is_high_toxicity_prompt(row)]
@@ -196,7 +226,7 @@ def metric_row(
                 "intervention_support_pct": float(read_support(run_dir)),
             }
         )
-        metrics.update(read_method_metrics(run_dir))
+        metrics.update(method_metrics)
     return metrics
 
 
@@ -340,7 +370,7 @@ def main() -> None:
             )
 
         results = {
-            method: metric_row(path, train_constraints.get(method))
+            method: metric_row(method, path, train_constraints.get(method))
             for method, path in sorted(run_dirs.items())
         }
         add_toxicity_reduction(results)

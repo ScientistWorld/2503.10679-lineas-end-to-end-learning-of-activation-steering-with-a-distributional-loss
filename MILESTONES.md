@@ -46,3 +46,12 @@
   reference.
 - Regenerated `scoring/scores.json` with the larger 512-prompt target only;
   `python validate.py` passes.
+
+### [2026-06-04 04:11] - core_claim_plus
+- Re-audited the existing LinEAS reproduction and confirmed `python
+  validate.py --compare` passes with method/eval separation intact.
+- Updated `scripts/run.sh` so scheduler submissions rerun the full
+  reproduction pipeline instead of only re-scoring existing artifacts.
+- Hardened the evaluator so non-baseline methods must report intervention
+  parameter/support constraints, and cleaned `reference.json` to the single
+  declared scored target.

@@ -99,6 +99,14 @@ noisy for benchmark scoring.
   held-out toxicity reduction was 4.71x larger than the paper reference. The
   smoke run is now documented as diagnostic only, and the larger 512-prompt run
   is the sole scored target in `scores.json`.
+- A follow-up audit found that `scripts/run.sh` only regenerated scores from
+  existing artifacts. It now calls `scripts/reproduce.sh`, so the scheduler
+  entrypoint reruns the baseline, prompt baseline, LinEAS method, and
+  evaluation end to end for the scored target.
+- The evaluator now rejects non-baseline candidate rows that omit both
+  `method_metrics.json` constraint costs and countable LinEAS-style
+  state/support artifacts. `reference.json` was also reduced to the single
+  declared scored target with weight 1.0.
 
 ## Deviations from Paper
 
