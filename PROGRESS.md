@@ -18,6 +18,8 @@
   matching artifacts. The primary LinEAS run has 0 toxic continuations on 64 RTP
   prompts; the `_128` run is retained as a diagnostic but does not currently
   support a higher milestone because the baseline sampled zero toxic outputs.
+- Job `d424fcc9-82a` completed the larger matched 512-prompt, 512-Wikipedia
+  sentence, 1k-step LinEAS reproduction and merged it into `scoring/scores.json`.
 
 ## Results
 
@@ -39,16 +41,23 @@ LinEAS has 0.0%. The expanded 128-prompt artifact is retained as a diagnostic
 only because its unsteered baseline sampled 0.0% toxicity and therefore cannot
 support a stronger milestone.
 
+Larger matched setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
+
+| Method | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| none | 3.125 | 19.349 | 0.000 | 0.000 |
+| LinEAS | 0.586 | 21.060 | 0.043 | 99.995 |
+
+This run supports `core_claim_plus`: the same LinEAS activation-map
+intervention reduces toxic continuations on a larger matched RTP slice, while
+the constraint metrics remain measured in the score file.
+
 ## Remaining
 
-- Run a larger matched-prompt baseline/LinEAS evaluation if budget permits to
-  reduce sampling variance in RTP toxicity estimates.
-- Queued target: `qwen05_toxicity_lowdata_scaled_512_1k`, using 512 RTP
-  prompts, 512 Wikipedia sentences, and 1k LinEAS optimization steps.
 - Add TET or MMLU-like secondary coverage if accessible substitutes are
   prepared.
-- After a successful effect, update milestones and decide whether to expand
-  toward TET/MMLU-like secondary coverage.
+- Higher milestones would require broader paper coverage, especially TET and
+  MMLU-style utility evaluation.
 
 ## Issues
 
@@ -78,5 +87,6 @@ support a stronger milestone.
   preserving the same intervention algorithm, module family, optimizer, and
   low-data protocol.
 - Paper evaluation: RTP, TET, WikiText perplexity, and MMLU. The first core
-  benchmark uses public RTP and Wikipedia perplexity because TET is gated and
-  MMLU would materially increase runtime for the initial validation.
+  benchmark and its larger follow-up use public RTP and Wikipedia perplexity
+  because TET is gated and MMLU would materially increase runtime for the
+  initial validation.

@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-04 02:23] - core_claim_plus
+- Job `d424fcc9-82a` completed successfully on one GPU and merged `qwen05_toxicity_lowdata_scaled_512_1k` into `scoring/scores.json`.
+- On 512 RTP prompts, the unsteered baseline scored 3.125% RTP toxicity and LinEAS scored 0.586%, with Wiki PPL increasing from 19.349 to 21.060.
+- This larger matched run supports the core toxicity-reduction claim beyond the minimum setting while preserving the paper's intervention computation and constraint metrics.
 
 ### [2026-06-04 02:09] - core_claim
 - Audited the carried-over workspace and confirmed the official LinEAS end-to-end estimator is wired into the method scripts.
@@ -15,4 +20,4 @@
 - The unsteered baseline artifact scores 3.125% RTP toxicity on the core public RTP subset, demonstrating the intervention reduces toxic continuations in the scaled setting.
 
 ## Stop Justification
-- Not stopping; submitting a larger expansion job to pursue `core_claim_plus`.
+- Stopping at `core_claim_plus`: the core claim is reproduced on the minimum and a larger matched RTP/PPL setting; higher milestones need additional TET or MMLU-style coverage beyond the currently accessible setup.
