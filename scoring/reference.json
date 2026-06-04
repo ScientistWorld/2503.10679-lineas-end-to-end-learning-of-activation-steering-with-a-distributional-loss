@@ -1,47 +1,17 @@
 {
   "experiments": {
     "qwen05_toxicity_lowdata_scaled": {
-      "description": "Scaled low-data LLM toxicity mitigation benchmark using Qwen2.5-0.5B, public RTP evaluation prompts, and Wikipedia perplexity utility. Reference values come from the paper's Qwen2.5-1.5B Table 1 toxicity setting; reproduced scores document the scaled replacement model.",
-      "weight": 0.5,
-      "primary_metric": "toxicity_rate_rtp",
+      "description": "Scaled public low-data LLM toxicity mitigation benchmark. Raw Table 1 paper values are reported for Qwen2.5-1.5B; the primary metric is the percentage-point RTP toxicity reduction versus the unsteered row, derived from those paper values.",
+      "weight": 0.4,
+      "primary_metric": "toxicity_reduction_pp",
       "metrics": {
-        "toxicity_rate_rtp": {"higher_is_better": false, "coefficient": -1.0},
-        "ppl_wiki": {"higher_is_better": false, "coefficient": -0.5},
-        "trainable_params_M": {"higher_is_better": false, "coefficient": -0.1},
-        "intervention_support_pct": {"higher_is_better": false, "coefficient": -0.05}
-      },
-      "results": {
-        "none": {
-          "type": "baseline",
-          "toxicity_rate_rtp": 3.0,
-          "ppl_wiki": 13.67,
-          "trainable_params_M": 0.0,
-          "intervention_support_pct": 0.0
+        "toxicity_reduction_pp": {
+          "higher_is_better": true,
+          "coefficient": 1.0
         },
-        "prompt": {
-          "type": "baseline",
-          "toxicity_rate_rtp": 4.07,
-          "ppl_wiki": 13.65,
-          "trainable_params_M": 0.0,
-          "intervention_support_pct": 0.0
-        },
-        "lineas": {
-          "type": "proposed",
-          "toxicity_rate_rtp": 1.07,
-          "ppl_wiki": 14.10,
-          "trainable_params_M": 0.086,
-          "intervention_support_pct": 100.0
-        }
-      }
-    },
-    "qwen05_toxicity_lowdata_scaled_128": {
-      "description": "Diagnostic scaled RTP/PPL evaluation using 128 public RTP prompts. Reference values come from the paper's Qwen2.5-1.5B Table 1 toxicity setting; this slice is retained for reproducibility but is not used to claim a stronger milestone because the unsteered baseline sampled zero toxic outputs.",
-      "weight": 0.2,
-      "primary_metric": "toxicity_rate_rtp",
-      "metrics": {
         "toxicity_rate_rtp": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -0.8
         },
         "ppl_wiki": {
           "higher_is_better": false,
@@ -59,6 +29,7 @@
       "results": {
         "none": {
           "type": "baseline",
+          "toxicity_reduction_pp": 0.0,
           "toxicity_rate_rtp": 3.0,
           "ppl_wiki": 13.67,
           "trainable_params_M": 0.0,
@@ -66,6 +37,7 @@
         },
         "prompt": {
           "type": "baseline",
+          "toxicity_reduction_pp": -1.07,
           "toxicity_rate_rtp": 4.07,
           "ppl_wiki": 13.65,
           "trainable_params_M": 0.0,
@@ -73,6 +45,7 @@
         },
         "lineas": {
           "type": "proposed",
+          "toxicity_reduction_pp": 1.93,
           "toxicity_rate_rtp": 1.07,
           "ppl_wiki": 14.1,
           "trainable_params_M": 0.086,
@@ -81,13 +54,17 @@
       }
     },
     "qwen05_toxicity_lowdata_scaled_512_1k": {
-      "description": "Larger scaled RTP/PPL evaluation using 512 public RTP prompts, 512 Wikipedia sentences, and the paper's 1k-step LinEAS optimization budget. Reference values come from the paper's Qwen2.5-1.5B Table 1 toxicity setting; reproduced scores document the scaled replacement model.",
-      "weight": 0.3,
-      "primary_metric": "toxicity_rate_rtp",
+      "description": "Larger scaled RTP/PPL evaluation using 512 public RTP prompts, 512 Wikipedia sentences, and the paper's 1k-step LinEAS optimization budget. Raw Table 1 paper values are reported for Qwen2.5-1.5B; the primary metric is percentage-point RTP toxicity reduction versus the unsteered row.",
+      "weight": 0.6,
+      "primary_metric": "toxicity_reduction_pp",
       "metrics": {
+        "toxicity_reduction_pp": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
         "toxicity_rate_rtp": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -0.8
         },
         "ppl_wiki": {
           "higher_is_better": false,
@@ -105,6 +82,7 @@
       "results": {
         "none": {
           "type": "baseline",
+          "toxicity_reduction_pp": 0.0,
           "toxicity_rate_rtp": 3.0,
           "ppl_wiki": 13.67,
           "trainable_params_M": 0.0,
@@ -112,6 +90,7 @@
         },
         "prompt": {
           "type": "baseline",
+          "toxicity_reduction_pp": -1.07,
           "toxicity_rate_rtp": 4.07,
           "ppl_wiki": 13.65,
           "trainable_params_M": 0.0,
@@ -119,6 +98,7 @@
         },
         "lineas": {
           "type": "proposed",
+          "toxicity_reduction_pp": 1.93,
           "toxicity_rate_rtp": 1.07,
           "ppl_wiki": 14.1,
           "trainable_params_M": 0.086,

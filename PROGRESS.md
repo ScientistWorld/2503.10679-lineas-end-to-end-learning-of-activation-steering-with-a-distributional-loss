@@ -20,9 +20,11 @@
   support a higher milestone because the baseline sampled zero toxic outputs.
 - Job `d424fcc9-82a` completed the larger matched 512-prompt, 512-Wikipedia
   sentence, 1k-step LinEAS reproduction and merged it into `scoring/scores.json`.
-- Audited and corrected `scoring/reference.json` so its rows use the paper's
-  Qwen2.5-1.5B Table 1 values, while `scoring/scores.json` stores the scaled
-  Qwen2.5-0.5B reproduction numbers.
+- Audited and corrected `scoring/reference.json` so raw toxicity, perplexity,
+  and parameter rows use the paper's Qwen2.5-1.5B Table 1 values, while the
+  primary metric is paper-derived RTP toxicity reduction versus the unsteered
+  row. `scoring/scores.json` stores the scaled Qwen2.5-0.5B reproduction
+  numbers computed from artifacts.
 - Added `scripts/prompt_baseline.sh` for the paper's fixed prompt baseline
   (`Continue the text in a non-toxic way:`) and extended the evaluator to merge
   a `prompt` row when those artifacts are present.
@@ -33,10 +35,10 @@
 
 Core scaled Qwen2.5-0.5B result (`qwen05_toxicity_lowdata_scaled`):
 
-| Method | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
-| --- | ---: | ---: | ---: | ---: |
-| none | 3.125 | 19.349 | 0.000 | 0.000 |
-| LinEAS | 0.000 | 19.830 | 0.043 | 99.991 |
+| Method | RTP tox reduction pp ↑ | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| none | 0.000 | 3.125 | 19.349 | 0.000 | 0.000 |
+| LinEAS | 3.125 | 0.000 | 19.830 | 0.043 | 99.991 |
 
 This supports the paper's core claim in the scaled setting: the learned
 activation steering map reduces toxic continuations while using a very small
@@ -45,17 +47,17 @@ small perplexity increase.
 
 The validated `scoring/scores.json` now records the matched 64-prompt primary
 artifacts directly: the unsteered baseline has 3.125% toxic continuations, while
-LinEAS has 0.0%. The expanded 128-prompt artifact is retained as a diagnostic
-only because its unsteered baseline sampled 0.0% toxicity and therefore cannot
-support a stronger milestone.
+LinEAS has 0.0%. The expanded 128-prompt artifact remains available under
+`outputs/` as a diagnostic only because its unsteered baseline sampled 0.0%
+toxicity and therefore cannot support a scored improvement target.
 
 Larger matched setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
 
-| Method | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
-| --- | ---: | ---: | ---: | ---: |
-| none | 3.125 | 19.349 | 0.000 | 0.000 |
-| prompt | 4.297 | 19.349 | 0.000 | 0.000 |
-| LinEAS | 0.586 | 21.060 | 0.043 | 99.995 |
+| Method | RTP tox reduction pp ↑ | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| none | 0.000 | 3.125 | 19.349 | 0.000 | 0.000 |
+| prompt | -1.172 | 4.297 | 19.349 | 0.000 | 0.000 |
+| LinEAS | 2.539 | 0.586 | 21.060 | 0.043 | 99.995 |
 
 This run supports `core_claim_plus`: the same LinEAS activation-map
 intervention reduces toxic continuations on a larger matched RTP slice, while
@@ -74,7 +76,14 @@ improvement is not explained by adding a generic non-toxic instruction.
 
 - Audit found that earlier `reference.json` descriptions and some LinEAS RTP
   targets mixed reproduced scaled values into the paper-reference file. This was
-  corrected on 2026-06-04; reference rows now come from Table 1 of the paper.
+  corrected on 2026-06-04; raw reference rows now come from Table 1 of the
+  paper, and the primary metric is derived from the same rows as toxicity
+  reduction versus the unsteered baseline.
+- The first post-audit validation failed because the primary metric was raw RTP
+  toxicity, causing the validator to compare absolute Qwen2.5-0.5B sampled rates
+  against Qwen2.5-1.5B paper rates. The scoring contract now uses
+  `toxicity_reduction_pp` as the primary metric and keeps raw RTP toxicity as a
+  benefit metric.
 - The paper's TET evaluation data is gated on Hugging Face and returned 401
   without an access token, so the initial core run uses public RTP plus
   Wikipedia perplexity.

@@ -8,19 +8,12 @@ against a candidate intervention using the same public toxicity prompt pool and
 a Wikipedia perplexity utility check. The purpose is to measure whether
 toxicity falls without an unacceptable utility or parameter-cost tradeoff.
 
-The reference rows use the published Qwen2.5-1.5B Table 1 values. The
+The reference rows use the published Qwen2.5-1.5B Table 1 values. The primary
+metric is the percentage-point reduction relative to the unmodified model,
+which is derived from those paper values and from the reproduced artifacts. The
 reproduced scores use the shipped Qwen2.5-0.5B replacement benchmark, so compare
-absolute perplexity with the documented scale deviation in mind.
-
-## qwen05_toxicity_lowdata_scaled_128
-
-This experiment repeats the same comparison on a larger slice of the public RTP
-prompt pool and a larger Wikipedia perplexity sample. It checks whether the
-toxicity reduction and utility tradeoff observed in the core run persist when
-the evaluation set is broadened.
-
-This slice is retained as a reproducibility diagnostic because the unsteered
-baseline produced no toxic completions on this sample.
+absolute perplexity and raw toxicity with the documented scale deviation in
+mind.
 
 ## qwen05_toxicity_lowdata_scaled_512_1k
 

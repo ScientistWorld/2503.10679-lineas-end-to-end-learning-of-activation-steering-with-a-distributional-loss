@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim_plus
-notes: "Audit passed after fixing paper-reference metadata. The 512-prompt, 1k-step scaled LinEAS run and fixed prompt baseline are scored; validation passes and the environment is packaged."
+notes: "Validation contract fixed: the primary metric is paper-derived RTP toxicity reduction versus the unsteered row, raw toxicity remains reported, the 512-prompt scaled LinEAS run and prompt baseline are scored, and validation passes."

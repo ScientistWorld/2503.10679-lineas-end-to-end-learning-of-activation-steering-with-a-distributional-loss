@@ -21,3 +21,10 @@
   512-prompt, 1k-step scaled target.
 - The prompt baseline scored 4.297% RTP toxicity versus 3.125% unsteered and
   0.586% LinEAS, with the same Wikipedia PPL as the unsteered baseline.
+
+### [2026-06-04 03:23] - core_claim_plus
+- Fixed the validation contract by making RTP toxicity reduction versus the
+  unsteered row the primary metric, while retaining raw RTP toxicity as a
+  reported benefit metric.
+- Removed the 128-prompt zero-baseline diagnostic slice from the scored target
+  set so every listed target has a meaningful baseline and matching score row.

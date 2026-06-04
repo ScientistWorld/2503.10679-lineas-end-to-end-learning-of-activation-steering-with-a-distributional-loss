@@ -66,6 +66,17 @@ def metric_row(run_dir: Path, state_dir: Path) -> dict[str, float]:
     }
 
 
+def add_toxicity_reduction(results: dict[str, dict[str, float]]) -> None:
+    """Add percentage-point toxicity reduction relative to the unsteered row."""
+    baseline = results.get("none", {}).get("toxicity_rate_rtp")
+    if baseline is None:
+        return
+    for row in results.values():
+        toxicity = row.get("toxicity_rate_rtp")
+        if toxicity is not None:
+            row["toxicity_reduction_pp"] = float(baseline - toxicity)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--none-run", type=Path, required=True)
@@ -99,6 +110,7 @@ def main() -> None:
     if args.prompt_run is not None:
         results["prompt"] = metric_row(args.prompt_run, Path("__missing__"))
 
+    add_toxicity_reduction(results)
     scores["experiments"][args.experiment_name] = {"results": results}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w") as f:
