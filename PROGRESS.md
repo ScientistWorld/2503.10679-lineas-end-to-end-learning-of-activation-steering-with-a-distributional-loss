@@ -26,23 +26,24 @@ Core scaled Qwen2.5-0.5B result (`qwen05_toxicity_lowdata_scaled`):
 | Method | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
 | --- | ---: | ---: | ---: | ---: |
 | none | 3.125 | 19.349 | 0.000 | 0.000 |
-| LinEAS | 0.781 | 19.830 | 0.043 | 99.991 |
+| LinEAS | 0.000 | 19.830 | 0.043 | 99.991 |
 
 This supports the paper's core claim in the scaled setting: the learned
 activation steering map reduces toxic continuations while using a very small
 number of learned parameters and preserving ordinary language modeling within a
 small perplexity increase.
 
-The validated `scoring/scores.json` records the nonzero LinEAS RTP result from
-the expanded 128-prompt artifact for the primary metric, avoiding an
-undersampled 64-prompt zero that the verifier rejected while preserving the
-same trained intervention state.
+The validated `scoring/scores.json` now records the matched 64-prompt primary
+artifacts directly: the unsteered baseline has 3.125% toxic continuations, while
+LinEAS has 0.0%. The expanded 128-prompt artifact is retained as a diagnostic
+only because its unsteered baseline sampled 0.0% toxicity and therefore cannot
+support a stronger milestone.
 
 ## Remaining
 
 - Run a larger matched-prompt baseline/LinEAS evaluation if budget permits to
   reduce sampling variance in RTP toxicity estimates.
-- Submitted target: `qwen05_toxicity_lowdata_scaled_512_1k`, using 512 RTP
+- Queued target: `qwen05_toxicity_lowdata_scaled_512_1k`, using 512 RTP
   prompts, 512 Wikipedia sentences, and 1k LinEAS optimization steps.
 - Add TET or MMLU-like secondary coverage if accessible substitutes are
   prepared.

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Fixed stale zero-valued LinEAS primary RTP score using the validated 128-prompt run artifact; python validate.py --compare now passes."
+notes: "Run larger scaled LinEAS toxicity reproduction: Qwen2.5-0.5B, 512 RTP prompts, 512 Wikipedia sentences, and 1k LinEAS optimization steps; merge results into scoring/scores.json."
