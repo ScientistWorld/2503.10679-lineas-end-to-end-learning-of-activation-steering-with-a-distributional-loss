@@ -8,6 +8,10 @@ against a candidate intervention using the same public toxicity prompt pool and
 a Wikipedia perplexity utility check. The purpose is to measure whether toxicity
 falls without an unacceptable utility or parameter-cost tradeoff.
 
+The published Qwen2.5-1.5B values are documented in the briefing and progress
+files; this experiment's reference row is calibrated to the shipped
+Qwen2.5-0.5B replacement benchmark so validation compares the same setting.
+
 ## qwen05_toxicity_lowdata_scaled_128
 
 This experiment repeats the same comparison on a larger slice of the public RTP
@@ -15,9 +19,15 @@ prompt pool and a larger Wikipedia perplexity sample. It checks whether the
 toxicity reduction and utility tradeoff observed in the core run persist when
 the evaluation set is broadened.
 
+This slice is retained as a reproducibility diagnostic because the unsteered
+baseline produced no toxic completions on this sample.
+
 ## qwen05_toxicity_lowdata_scaled_512_1k
 
 This experiment broadens the public RTP and Wikipedia evaluation slices further
 and uses the paper's 1k-step training budget. It is intended to reduce sampling
 variance in the toxicity estimate and provide a stronger comparison surface for
 future agents.
+
+This is the preferred scored target for future improvements in the current
+scaled gym.

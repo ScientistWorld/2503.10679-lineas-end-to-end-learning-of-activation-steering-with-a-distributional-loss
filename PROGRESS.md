@@ -20,6 +20,9 @@
   support a higher milestone because the baseline sampled zero toxic outputs.
 - Job `d424fcc9-82a` completed the larger matched 512-prompt, 512-Wikipedia
   sentence, 1k-step LinEAS reproduction and merged it into `scoring/scores.json`.
+- Updated `scoring/reference.json` to use the validated scaled-gym reference
+  values for the Qwen2.5-0.5B replacement experiments. The paper's Qwen2.5-1.5B
+  RTP numbers remain documented here and in the briefing.
 
 ## Results
 
