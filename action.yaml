@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_{train,test}.sh against existing qwen05_scaled_512_1k artifacts; populate scores_{train,test}.json."
+notes: "Regenerate scores_{train,test}.json for both scoring experiments using the multi-config split evaluators."

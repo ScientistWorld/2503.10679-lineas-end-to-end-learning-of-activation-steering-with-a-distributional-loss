@@ -17,6 +17,15 @@ COLLECT_ARGS=(
   --output "$OUTPUT_PATH"
 )
 
+if [ -n "${EXPERIMENT_CONFIGS:-}" ]; then
+  IFS=';' read -r -a EXPERIMENT_CONFIG_ARRAY <<< "$EXPERIMENT_CONFIGS"
+  for experiment_config in "${EXPERIMENT_CONFIG_ARRAY[@]}"; do
+    if [ -n "$experiment_config" ]; then
+      COLLECT_ARGS+=(--experiment-config "$experiment_config")
+    fi
+  done
+fi
+
 if [ -n "${METHOD_RUNS:-}" ]; then
   IFS=';' read -r -a METHOD_RUN_ARRAY <<< "$METHOD_RUNS"
   for method_run in "${METHOD_RUN_ARRAY[@]}"; do

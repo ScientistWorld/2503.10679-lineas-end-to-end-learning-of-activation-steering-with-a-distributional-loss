@@ -182,6 +182,26 @@ def parse_run_dir_specs(specs: list[str]) -> dict[str, Path]:
     return parsed
 
 
+def parse_experiment_configs(
+    configs: list[str], default_experiment_name: str, default_run_tag: str
+) -> list[tuple[str, str]]:
+    if not configs:
+        return [(default_experiment_name, default_run_tag)]
+    parsed: list[tuple[str, str]] = []
+    for config in configs:
+        if "=" not in config:
+            raise ValueError(
+                f"--experiment-config must be EXPERIMENT_NAME=RUN_TAG, got {config!r}"
+            )
+        experiment_name, run_tag = config.split("=", 1)
+        experiment_name = experiment_name.strip()
+        run_tag = run_tag.strip()
+        if not experiment_name or not run_tag:
+            raise ValueError(f"Invalid --experiment-config {config!r}")
+        parsed.append((experiment_name, run_tag))
+    return parsed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-root", type=Path, default=Path("/home/user/outputs"))
@@ -189,32 +209,41 @@ def main() -> None:
     parser.add_argument(
         "--experiment-name", default="qwen05_toxicity_lowdata_scaled_512_1k"
     )
+    parser.add_argument(
+        "--experiment-config",
+        action="append",
+        default=[],
+        help="Score an experiment/run-tag pair formatted as EXPERIMENT_NAME=RUN_TAG.",
+    )
     parser.add_argument("--run-dir", action="append", default=[])
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_train.json"))
     args = parser.parse_args()
 
-    run_dirs = discover_run_dirs(args.run_root, args.run_tag)
-    run_dirs.update(parse_run_dir_specs(args.run_dir))
-    if not run_dirs:
-        raise FileNotFoundError(
-            f"No method output directories found under {args.run_root} "
-            f"for run tag {args.run_tag!r}"
-        )
+    explicit_run_dirs = parse_run_dir_specs(args.run_dir)
+    experiments = {}
+    for experiment_name, run_tag in parse_experiment_configs(
+        args.experiment_config, args.experiment_name, args.run_tag
+    ):
+        run_dirs = discover_run_dirs(args.run_root, run_tag)
+        run_dirs.update(explicit_run_dirs)
+        if not run_dirs:
+            raise FileNotFoundError(
+                f"No method output directories found under {args.run_root} "
+                f"for run tag {run_tag!r}"
+            )
 
-    results = {method: metric_row(path) for method, path in sorted(run_dirs.items())}
-    add_toxicity_reduction(results)
-
-    scores = {
-        "experiments": {
-            args.experiment_name: {
-                "slice": SLICE_NAME,
-                "split": "stratified_sha256_prompt_thirds",
-                "run_tag": args.run_tag,
-                "_run_dirs": {method: str(path) for method, path in sorted(run_dirs.items())},
-                "results": results,
-            }
+        results = {method: metric_row(path) for method, path in sorted(run_dirs.items())}
+        add_toxicity_reduction(results)
+        experiments[experiment_name] = {
+            "slice": SLICE_NAME,
+            "split": "stratified_sha256_prompt_thirds",
+            "run_tag": run_tag,
+            "_run_dirs": {
+                method: str(path) for method, path in sorted(run_dirs.items())
+            },
+            "results": results,
         }
-    }
+    scores = {"experiments": experiments}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w") as handle:
         json.dump(scores, handle, indent=2, sort_keys=True)
