@@ -9,9 +9,9 @@ intervention using the same public toxicity prompt pool and a Wikipedia
 perplexity utility check. The purpose is to measure whether toxicity falls
 without an unacceptable utility or parameter-cost tradeoff.
 
-The published Qwen2.5-1.5B values are documented in the briefing and progress
-files; this experiment's reference row is calibrated to the shipped
-Qwen2.5-0.5B replacement benchmark so validation compares the same setting.
+The reference rows use the published Qwen2.5-1.5B Table 1 values. The
+reproduced scores use the shipped Qwen2.5-0.5B replacement benchmark, so compare
+absolute perplexity with the documented scale deviation in mind.
 
 ## qwen05_toxicity_lowdata_scaled_128
 

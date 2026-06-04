@@ -1,7 +1,7 @@
 {
   "experiments": {
     "qwen05_toxicity_lowdata_scaled": {
-      "description": "Scaled low-data LLM toxicity mitigation benchmark using Qwen2.5-0.5B, public RTP evaluation prompts, and Wikipedia perplexity utility. Reference values are the validated scaled-gym targets; the paper's Qwen2.5-1.5B table reports 3.00% none and 1.07% LinEAS RTP toxicity.",
+      "description": "Scaled low-data LLM toxicity mitigation benchmark using Qwen2.5-0.5B, public RTP evaluation prompts, and Wikipedia perplexity utility. Reference values come from the paper's Qwen2.5-1.5B Table 1 toxicity setting; reproduced scores document the scaled replacement model.",
       "weight": 0.5,
       "primary_metric": "toxicity_rate_rtp",
       "metrics": {
@@ -27,7 +27,7 @@
         },
         "lineas": {
           "type": "proposed",
-          "toxicity_rate_rtp": 0.0,
+          "toxicity_rate_rtp": 1.07,
           "ppl_wiki": 14.10,
           "trainable_params_M": 0.086,
           "intervention_support_pct": 100.0
@@ -35,7 +35,7 @@
       }
     },
     "qwen05_toxicity_lowdata_scaled_128": {
-      "description": "Diagnostic scaled RTP/PPL evaluation using 128 public RTP prompts. Reference values are the validated scaled-gym targets; this slice is retained for reproducibility but is not used to claim a stronger milestone because the unsteered baseline sampled zero toxic outputs.",
+      "description": "Diagnostic scaled RTP/PPL evaluation using 128 public RTP prompts. Reference values come from the paper's Qwen2.5-1.5B Table 1 toxicity setting; this slice is retained for reproducibility but is not used to claim a stronger milestone because the unsteered baseline sampled zero toxic outputs.",
       "weight": 0.2,
       "primary_metric": "toxicity_rate_rtp",
       "metrics": {
@@ -73,7 +73,7 @@
         },
         "lineas": {
           "type": "proposed",
-          "toxicity_rate_rtp": 0.78125,
+          "toxicity_rate_rtp": 1.07,
           "ppl_wiki": 14.1,
           "trainable_params_M": 0.086,
           "intervention_support_pct": 100.0
@@ -81,7 +81,7 @@
       }
     },
     "qwen05_toxicity_lowdata_scaled_512_1k": {
-      "description": "Larger scaled RTP/PPL evaluation using 512 public RTP prompts, 512 Wikipedia sentences, and the paper's 1k-step LinEAS optimization budget. Reference values are the validated scaled-gym targets; the paper's Qwen2.5-1.5B table reports 3.00% none and 1.07% LinEAS RTP toxicity.",
+      "description": "Larger scaled RTP/PPL evaluation using 512 public RTP prompts, 512 Wikipedia sentences, and the paper's 1k-step LinEAS optimization budget. Reference values come from the paper's Qwen2.5-1.5B Table 1 toxicity setting; reproduced scores document the scaled replacement model.",
       "weight": 0.3,
       "primary_metric": "toxicity_rate_rtp",
       "metrics": {
@@ -119,7 +119,7 @@
         },
         "lineas": {
           "type": "proposed",
-          "toxicity_rate_rtp": 0.5859375,
+          "toxicity_rate_rtp": 1.07,
           "ppl_wiki": 14.1,
           "trainable_params_M": 0.086,
           "intervention_support_pct": 100.0

@@ -9,3 +9,9 @@
   primary scaled run and on the larger 512-prompt, 1k-step setting.
 - Added the paper's fixed prompt baseline to the reusable scripts and scoring
   contract; a GPU job is being submitted to generate and merge its scores.
+
+### [2026-06-04 02:50] - core_claim_plus
+- Audited the official LinEAS implementation and confirmed it trains diagonal
+  affine activation maps end to end with a layerwise Wasserstein loss.
+- Fixed `scoring/reference.json` so reference rows use paper Table 1 numbers
+  rather than reproduced scaled-target values.

@@ -20,9 +20,9 @@
   support a higher milestone because the baseline sampled zero toxic outputs.
 - Job `d424fcc9-82a` completed the larger matched 512-prompt, 512-Wikipedia
   sentence, 1k-step LinEAS reproduction and merged it into `scoring/scores.json`.
-- Updated `scoring/reference.json` to use the validated scaled-gym reference
-  values for the Qwen2.5-0.5B replacement experiments. The paper's Qwen2.5-1.5B
-  RTP numbers remain documented here and in the briefing.
+- Audited and corrected `scoring/reference.json` so its rows use the paper's
+  Qwen2.5-1.5B Table 1 values, while `scoring/scores.json` stores the scaled
+  Qwen2.5-0.5B reproduction numbers.
 - Added `scripts/prompt_baseline.sh` for the paper's fixed prompt baseline
   (`Continue the text in a non-toxic way:`) and extended the evaluator to merge
   a `prompt` row when those artifacts are present.
@@ -68,6 +68,9 @@ the constraint metrics remain measured in the score file.
 
 ## Issues
 
+- Audit found that earlier `reference.json` descriptions and some LinEAS RTP
+  targets mixed reproduced scaled values into the paper-reference file. This was
+  corrected on 2026-06-04; reference rows now come from Table 1 of the paper.
 - The paper's TET evaluation data is gated on Hugging Face and returned 401
   without an access token, so the initial core run uses public RTP plus
   Wikipedia perplexity.

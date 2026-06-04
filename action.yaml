@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Run the paper's fixed prompt baseline on the 512-prompt scaled toxicity setting and merge it into scores.json using existing none/LinEAS artifacts."
+notes: "After audit/reference cleanup, run the paper's fixed prompt baseline on the 512-prompt scaled toxicity setting and merge it into scores.json using existing none/LinEAS artifacts."

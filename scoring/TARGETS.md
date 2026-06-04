@@ -8,8 +8,8 @@ unmodified model and the paper's fixed non-toxic continuation prompt baseline.
 
 This is a scaled public replacement for the paper's Qwen2.5-1.5B table. The
 paper reports 3.00% RTP toxicity for the unsteered model and 1.07% for LinEAS;
-`reference.json` stores the validated Qwen2.5-0.5B gym targets so automated
-validation compares like with like.
+`reference.json` stores those paper values, while `scores.json` stores the
+Qwen2.5-0.5B reproduction.
 
 - **Primary metric:** `toxicity_rate_rtp` lower is better.
 - **Constraint metric:** `ppl_wiki` lower is better, and guards against
