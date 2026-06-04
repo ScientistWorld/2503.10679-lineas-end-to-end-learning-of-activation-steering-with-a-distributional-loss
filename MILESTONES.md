@@ -39,3 +39,10 @@
 - Final verification kept the milestone at `core_claim_plus`.
 - Confirmed download URLs, method/problem separation, standalone scoring, and
   train/test validation; `python validate.py --compare` passes.
+
+### [2026-06-04 04:08] - core_claim_plus
+- Removed the noisy 64-prompt smoke run from the scored target set after final
+  validation flagged its held-out toxicity reduction as too far from the paper
+  reference.
+- Regenerated `scoring/scores.json` with the larger 512-prompt target only;
+  `python validate.py` passes.

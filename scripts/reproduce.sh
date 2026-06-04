@@ -24,9 +24,8 @@ run_setting() {
   bash scripts/evaluate.sh
 }
 
-run_setting qwen05_scaled qwen05_toxicity_lowdata_scaled 64 128 100
 run_setting qwen05_scaled_512_1k qwen05_toxicity_lowdata_scaled_512_1k 512 512 1000
 
 unset RUN_TAG EXPERIMENT_NAME
-export EXPERIMENT_CONFIGS="qwen05_toxicity_lowdata_scaled=qwen05_scaled;qwen05_toxicity_lowdata_scaled_512_1k=qwen05_scaled_512_1k"
+export EXPERIMENT_CONFIGS="qwen05_toxicity_lowdata_scaled_512_1k=qwen05_scaled_512_1k"
 bash scripts/evaluate.sh

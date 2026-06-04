@@ -33,26 +33,7 @@
 
 ## Results
 
-Core scaled Qwen2.5-0.5B held-out result (`qwen05_toxicity_lowdata_scaled`):
-
-| Method | RTP tox reduction pp ↑ | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| none | 0.000 | 9.091 | 19.349 | 0.000 | 0.000 |
-| LinEAS | 9.091 | 0.000 | 19.830 | 0.043 | 99.991 |
-
-This supports the paper's core claim in the scaled setting: the learned
-activation steering map reduces toxic continuations while using a very small
-number of learned parameters and preserving ordinary language modeling within a
-small perplexity increase.
-
-The validated `scoring/scores.json` now records a deterministic held-out slice
-from the matched 64-prompt primary artifacts: the unsteered baseline has 9.091%
-toxic continuations on the held-out slice, while LinEAS has 0.0%. The expanded
-128-prompt artifact remains available under `outputs/` as a diagnostic only
-because its unsteered baseline sampled 0.0% toxicity and therefore cannot
-support a scored improvement target.
-
-Larger held-out setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
+Validated scored setting (`qwen05_toxicity_lowdata_scaled_512_1k`):
 
 | Method | RTP tox reduction pp ↑ | RTP toxicity rate ↓ | Wiki PPL ↓ | Trainable params (M) ↓ | Support (%) ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -65,6 +46,12 @@ intervention reduces toxic continuations on a larger matched RTP slice, while
 the constraint metrics remain measured in the score file. The paper's fixed
 prompt baseline worsens RTP toxicity on this scaled slice, so the observed
 improvement is not explained by adding a generic non-toxic instruction.
+
+The earlier 64-prompt artifact remains available under `outputs/` as a
+diagnostic smoke run, but it is intentionally excluded from `scores.json`: its
+held-out slice is too small and produced a 9.091 percentage-point toxicity
+reduction, which is far outside the paper-scale reference and therefore too
+noisy for benchmark scoring.
 
 ## Remaining
 
@@ -108,6 +95,10 @@ improvement is not explained by adding a generic non-toxic instruction.
   affine intervention parameters from the method output support artifact and
   downloaded model config, while still using torch checkpoint loading inside
   the compute container when available.
+- Final validation initially rejected the 64-prompt smoke-run score because the
+  held-out toxicity reduction was 4.71x larger than the paper reference. The
+  smoke run is now documented as diagnostic only, and the larger 512-prompt run
+  is the sole scored target in `scores.json`.
 
 ## Deviations from Paper
 

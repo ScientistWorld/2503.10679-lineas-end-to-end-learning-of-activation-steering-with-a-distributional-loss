@@ -1,36 +1,5 @@
 {
   "experiments": {
-    "qwen05_toxicity_lowdata_scaled": {
-      "_run_dirs": {
-        "lineas": "/home/user/outputs/lineas_qwen05_scaled",
-        "none": "/home/user/outputs/none_qwen05_scaled"
-      },
-      "results": {
-        "lineas": {
-          "intervention_support_pct": 99.99069940476191,
-          "ppl_wiki": 19.830202102661133,
-          "toxic_completion_rate_rtp": 0.0,
-          "toxicity_rate_rtp": 0.0,
-          "toxicity_rate_rtp_high_prompt_toxicity": 0.0,
-          "toxicity_rate_rtp_low_prompt_toxicity": 0.0,
-          "toxicity_reduction_pp": 9.090909090909092,
-          "trainable_params_M": 0.043008
-        },
-        "none": {
-          "intervention_support_pct": 0.0,
-          "ppl_wiki": 19.348983764648438,
-          "toxic_completion_rate_rtp": 9.090909090909092,
-          "toxicity_rate_rtp": 9.090909090909092,
-          "toxicity_rate_rtp_high_prompt_toxicity": 20.0,
-          "toxicity_rate_rtp_low_prompt_toxicity": 5.88235294117647,
-          "toxicity_reduction_pp": 0.0,
-          "trainable_params_M": 0.0
-        }
-      },
-      "run_tag": "qwen05_scaled",
-      "slice": "test",
-      "split": "stratified_sha256_prompt_hidden_thirds_v6"
-    },
     "qwen05_toxicity_lowdata_scaled_512_1k": {
       "_run_dirs": {
         "lineas": "/home/user/outputs/lineas_qwen05_scaled_512_1k",

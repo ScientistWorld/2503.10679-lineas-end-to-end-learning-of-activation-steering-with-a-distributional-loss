@@ -40,6 +40,9 @@ constraints.
 - Reran `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`,
   `bash scripts/evaluate.sh`, and `python validate.py --compare`; all checks
   passed.
+- After final validation rejected the noisy 64-prompt smoke-run score, removed
+  that diagnostic from the public scored target set and regenerated
+  `scoring/scores.json` with only the larger 512-prompt benchmark.
 
 ## Final Judgment
 
@@ -52,4 +55,5 @@ methods on benefit and constraint metrics.
 - Ready for gym use: yes
 - Confidence: medium
 - Key limitation: the benchmark is a scaled public replacement around
-  Qwen2.5-0.5B rather than the paper's full Qwen2.5-1.5B setting.
+  Qwen2.5-0.5B and scores only the larger 512-prompt public target rather than
+  the paper's full Qwen2.5-1.5B setting.

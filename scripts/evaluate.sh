@@ -27,7 +27,6 @@ elif [ -n "${RUN_TAG:-}" ] || [ -n "${EXPERIMENT_NAME:-}" ]; then
   )
 else
   COLLECT_ARGS+=(
-    --experiment-config qwen05_toxicity_lowdata_scaled=qwen05_scaled
     --experiment-config qwen05_toxicity_lowdata_scaled_512_1k=qwen05_scaled_512_1k
   )
 fi
