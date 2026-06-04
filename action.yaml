@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Regenerate held-out scores only; train scores are complete and test now reuses train constraint metrics to avoid torch reload."
+notes: "Regenerate train/test scores for the supported 512/1k split only; the smaller artifact is too sparse for differentiated primary split scoring."
