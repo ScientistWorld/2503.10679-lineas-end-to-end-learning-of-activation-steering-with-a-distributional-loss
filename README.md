@@ -266,6 +266,41 @@ constraint the benchmark is meant to catch.
 
 </details>
 
+### Iteration 5: gpt-5.5 (designer_stage_2)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-04 02:38] - core_claim_plus
+- Existing LinEAS artifacts reproduce the core toxicity-mitigation claim on the
+  primary scaled run and on the larger 512-prompt, 1k-step setting.
+- Added the paper's fixed prompt baseline to the reusable scripts and scoring
+  contract; a GPU job is being submitted to generate and merge its scores.
+
+### [2026-06-04 02:50] - core_claim_plus
+- Audited the official LinEAS implementation and confirmed it trains diagonal
+  affine activation maps end to end with a layerwise Wasserstein loss.
+- Fixed `scoring/reference.json` so reference rows use paper Table 1 numbers
+  rather than reproduced scaled-target values.
+
+### [2026-06-04 03:05] - core_claim_plus
+- Job `37119a62-a83` completed the paper's fixed prompt baseline on the
+  512-prompt, 1k-step scaled target.
+- The prompt baseline scored 4.297% RTP toxicity versus 3.125% unsteered and
+  0.586% LinEAS, with the same Wikipedia PPL as the unsteered baseline.
+
+### [2026-06-04 03:23] - core_claim_plus
+- Fixed the validation contract by making RTP toxicity reduction versus the
+  unsteered row the primary metric, while retaining raw RTP toxicity as a
+  reported benefit metric.
+- Removed the 128-prompt zero-baseline diagnostic slice from the scored target
+  set so every listed target has a meaningful baseline and matching score row.
+
+</details>
+
 
 ---
 
