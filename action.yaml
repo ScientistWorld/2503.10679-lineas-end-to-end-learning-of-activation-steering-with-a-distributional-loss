@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: hidden salted third split, continuation-level toxicity metric, complete metric metadata. Notes: see DESIGN_NOTES.md."
+notes: "Run evaluate_{train,test}.sh against existing qwen05_scaled_512_1k artifacts; populate scores_{train,test}.json."
