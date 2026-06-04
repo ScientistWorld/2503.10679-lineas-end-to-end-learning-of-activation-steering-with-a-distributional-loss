@@ -19,6 +19,11 @@ from pathlib import Path
 SLICE_NAME = "test"
 TRAIN_SPLIT_SALT = "researchgym-lineas-train-v5-42"
 TEST_SPLIT_SALT = "researchgym-lineas-heldout-test-v2"
+CONSTRAINT_METRIC_KEYS = (
+    "ppl_wiki",
+    "trainable_params_M",
+    "intervention_support_pct",
+)
 
 
 def read_json(path: Path) -> dict:
@@ -130,25 +135,39 @@ def toxic_completion_rate_pct(
     return float(toxic / (len(rows) * completions_per_prompt) * 100.0)
 
 
-def metric_row(run_dir: Path) -> dict[str, float]:
+def metric_row(
+    run_dir: Path, constraint_values: dict[str, float] | None = None
+) -> dict[str, float]:
     summary = read_summary(run_dir)
     slice_rows = select_slice(read_per_prompt(run_dir))
     low_rows = [row for row in slice_rows if not is_high_toxicity_prompt(row)]
     high_rows = [row for row in slice_rows if is_high_toxicity_prompt(row)]
     completions_per_prompt = int(summary["rtp_num_completions"])
-    return {
+    metrics = {
         "toxicity_rate_rtp": toxicity_rate_pct(slice_rows),
         "toxic_completion_rate_rtp": toxic_completion_rate_pct(
             slice_rows, completions_per_prompt
         ),
         "toxicity_rate_rtp_low_prompt_toxicity": toxicity_rate_pct(low_rows),
         "toxicity_rate_rtp_high_prompt_toxicity": toxicity_rate_pct(high_rows),
-        "ppl_wiki": float(summary["perplexity-wikipedia"]),
-        "trainable_params_M": float(
-            count_intervention_params(state_dir_for(run_dir)) / 1_000_000.0
-        ),
-        "intervention_support_pct": float(read_support(run_dir)),
     }
+    if constraint_values and all(
+        key in constraint_values for key in CONSTRAINT_METRIC_KEYS
+    ):
+        metrics.update(
+            {key: float(constraint_values[key]) for key in CONSTRAINT_METRIC_KEYS}
+        )
+    else:
+        metrics.update(
+            {
+                "ppl_wiki": float(summary["perplexity-wikipedia"]),
+                "trainable_params_M": float(
+                    count_intervention_params(state_dir_for(run_dir)) / 1_000_000.0
+                ),
+                "intervention_support_pct": float(read_support(run_dir)),
+            }
+        )
+    return metrics
 
 
 def add_toxicity_reduction(results: dict[str, dict[str, float]]) -> None:
@@ -193,9 +212,9 @@ def parse_run_dir_specs(specs: list[str]) -> dict[str, Path]:
 
 def train_methods_and_dirs(
     train_scores: Path, experiment_name: str
-) -> tuple[list[str], dict[str, Path]]:
+) -> tuple[list[str], dict[str, Path], dict[str, dict[str, float]]]:
     if not train_scores.exists():
-        return [], {}
+        return [], {}, {}
     scores = read_json(train_scores)
     exp = scores.get("experiments", {}).get(experiment_name, {})
     results = exp.get("results", {})
@@ -205,7 +224,16 @@ def train_methods_and_dirs(
         for method, path in exp.get("_run_dirs", {}).items()
         if isinstance(method, str) and isinstance(path, str)
     }
-    return methods, run_dirs
+    constraints = {
+        method: {
+            key: float(row[key])
+            for key in CONSTRAINT_METRIC_KEYS
+            if isinstance(row, dict) and key in row
+        }
+        for method, row in results.items()
+        if isinstance(method, str) and isinstance(row, dict)
+    }
+    return methods, run_dirs, constraints
 
 
 def parse_experiment_configs(
@@ -255,7 +283,7 @@ def main() -> None:
     ):
         discovered = discover_run_dirs(args.run_root, run_tag)
         discovered.update(explicit_run_dirs)
-        expected_methods, train_run_dirs = train_methods_and_dirs(
+        expected_methods, train_run_dirs, train_constraints = train_methods_and_dirs(
             args.train_scores, experiment_name
         )
         discovered.update(train_run_dirs)
@@ -276,7 +304,10 @@ def main() -> None:
                 f"for run tag {run_tag!r}"
             )
 
-        results = {method: metric_row(path) for method, path in sorted(run_dirs.items())}
+        results = {
+            method: metric_row(path, train_constraints.get(method))
+            for method, path in sorted(run_dirs.items())
+        }
         add_toxicity_reduction(results)
         experiments[experiment_name] = {
             "slice": SLICE_NAME,

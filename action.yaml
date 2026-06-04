@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Regenerate split scores after recalibrating the train salt to avoid saturated small-experiment train toxicity metrics."
+notes: "Regenerate held-out scores only; train scores are complete and test now reuses train constraint metrics to avoid torch reload."
