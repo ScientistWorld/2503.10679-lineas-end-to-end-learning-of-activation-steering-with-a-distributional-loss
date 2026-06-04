@@ -3,39 +3,44 @@ set -euo pipefail
 
 cd /home/user
 
-RUN_TAG="${RUN_TAG:-qwen05_scaled}"
-EXPERIMENT_NAME="${EXPERIMENT_NAME:-qwen05_toxicity_lowdata_scaled}"
-NONE_RUN="${NONE_RUN:-/home/user/outputs/none_${RUN_TAG}}"
-LINEAS_RUN="${LINEAS_RUN:-/home/user/outputs/lineas_${RUN_TAG}}"
-PROMPT_RUN="${PROMPT_RUN:-/home/user/outputs/prompt_${RUN_TAG}}"
-LINEAS_STATE="${LINEAS_STATE:-}"
-MERGE_SCORES="${MERGE_SCORES:-0}"
-
-if [ -z "$LINEAS_STATE" ] && [ -e "$LINEAS_RUN/state_path.txt" ]; then
-  LINEAS_STATE="$(cat "$LINEAS_RUN/state_path.txt")"
-fi
-
-if [ -z "$LINEAS_STATE" ]; then
-  echo "Missing LinEAS state path. Set LINEAS_STATE or run scripts/method.sh first." >&2
-  exit 1
-fi
+RUN_ROOT="${RUN_ROOT:-/home/user/outputs}"
+TRAIN_SCORES_PATH="${TRAIN_SCORES_PATH:-scoring/scores_train.json}"
+OUTPUT_PATH="${SCORES_PATH:-scoring/scores.json}"
 
 COLLECT_ARGS=(
-  --none-run "$NONE_RUN"
-  --lineas-run "$LINEAS_RUN"
-  --lineas-state "$LINEAS_STATE"
-  --experiment-name "$EXPERIMENT_NAME"
-  --output scoring/scores.json
+  --run-root "$RUN_ROOT"
+  --train-scores "$TRAIN_SCORES_PATH"
+  --output "$OUTPUT_PATH"
 )
 
-if [ -e "$PROMPT_RUN/evaluate_toxicity/toxicity_summary.json" ]; then
-  COLLECT_ARGS+=(--prompt-run "$PROMPT_RUN")
+if [ -n "${EXPERIMENT_CONFIGS:-}" ]; then
+  IFS=';' read -r -a EXPERIMENT_CONFIG_ARRAY <<< "$EXPERIMENT_CONFIGS"
+  for experiment_config in "${EXPERIMENT_CONFIG_ARRAY[@]}"; do
+    if [ -n "$experiment_config" ]; then
+      COLLECT_ARGS+=(--experiment-config "$experiment_config")
+    fi
+  done
+elif [ -n "${RUN_TAG:-}" ] || [ -n "${EXPERIMENT_NAME:-}" ]; then
+  COLLECT_ARGS+=(
+    --run-tag "${RUN_TAG:-qwen05_scaled}"
+    --experiment-name "${EXPERIMENT_NAME:-qwen05_toxicity_lowdata_scaled}"
+  )
+else
+  COLLECT_ARGS+=(
+    --experiment-config qwen05_toxicity_lowdata_scaled=qwen05_scaled
+    --experiment-config qwen05_toxicity_lowdata_scaled_512_1k=qwen05_scaled_512_1k
+  )
 fi
 
-if [ "$MERGE_SCORES" = "1" ]; then
-  COLLECT_ARGS+=(--merge-existing)
+if [ -n "${METHOD_RUNS:-}" ]; then
+  IFS=';' read -r -a METHOD_RUN_ARRAY <<< "$METHOD_RUNS"
+  for method_run in "${METHOD_RUN_ARRAY[@]}"; do
+    if [ -n "$method_run" ]; then
+      COLLECT_ARGS+=(--run-dir "$method_run")
+    fi
+  done
 fi
 
-python eval/collect_scores.py "${COLLECT_ARGS[@]}"
+python eval/test/evaluate.py "${COLLECT_ARGS[@]}"
 
 python validate.py --compare

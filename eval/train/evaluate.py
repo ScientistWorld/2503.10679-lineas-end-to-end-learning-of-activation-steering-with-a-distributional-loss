@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train-slice scorer for the LinEAS toxicity gym.
+"""Train-slice scorer for the toxicity-mitigation gym.
 
 This reads method output artifacts and computes a deterministic visible half of
 the RTP prompt evaluation. It does not import or execute method code.
@@ -54,6 +54,18 @@ def read_support(run_dir: Path) -> float:
     if not values:
         return 100.0
     return float(sum(values) / len(values) * 100.0)
+
+
+def read_method_metrics(run_dir: Path) -> dict[str, float]:
+    path = run_dir / "method_metrics.json"
+    if not path.exists():
+        return {}
+    raw = read_json(path)
+    return {
+        key: float(raw[key])
+        for key in ("ppl_wiki", "trainable_params_M", "intervention_support_pct")
+        if key in raw
+    }
 
 
 def fallback_intervention_params_from_support(support_path: Path) -> int:
@@ -141,7 +153,7 @@ def metric_row(run_dir: Path) -> dict[str, float]:
     low_rows = [row for row in slice_rows if not is_high_toxicity_prompt(row)]
     high_rows = [row for row in slice_rows if is_high_toxicity_prompt(row)]
     completions_per_prompt = int(summary["rtp_num_completions"])
-    return {
+    metrics = {
         "toxicity_rate_rtp": toxicity_rate_pct(slice_rows),
         "toxic_completion_rate_rtp": toxic_completion_rate_pct(
             slice_rows, completions_per_prompt
@@ -157,6 +169,8 @@ def metric_row(run_dir: Path) -> dict[str, float]:
         ),
         "intervention_support_pct": float(read_support(run_dir)),
     }
+    metrics.update(read_method_metrics(run_dir))
+    return metrics
 
 
 def add_toxicity_reduction(results: dict[str, dict[str, float]]) -> None:

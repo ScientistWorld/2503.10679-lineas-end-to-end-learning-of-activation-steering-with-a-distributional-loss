@@ -14,6 +14,7 @@ COLLECT_ARGS=(
   --run-tag "$RUN_TAG"
   --experiment-name "$EXPERIMENT_NAME"
   --train-scores "$TRAIN_SCORES_PATH"
+  --restrict-to-train-methods
   --output "$OUTPUT_PATH"
 )
 

@@ -34,3 +34,8 @@
   score file includes all declared RTP benefit and constraint metrics.
 - Added a lightweight parameter-count fallback for local artifact-only
   evaluation when torch is unavailable outside the compute container.
+
+### [2026-06-04 04:06] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Confirmed download URLs, method/problem separation, standalone scoring, and
+  train/test validation; `python validate.py --compare` passes.

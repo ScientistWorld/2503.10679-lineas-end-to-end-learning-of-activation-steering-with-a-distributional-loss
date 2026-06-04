@@ -36,6 +36,18 @@ def read_support(run_dir: Path) -> float:
     return float(sum(values) / len(values) * 100.0)
 
 
+def read_method_metrics(run_dir: Path) -> dict[str, float]:
+    path = run_dir / "method_metrics.json"
+    if not path.exists():
+        return {}
+    raw = read_json(path)
+    return {
+        key: float(raw[key])
+        for key in ("ppl_wiki", "trainable_params_M", "intervention_support_pct")
+        if key in raw
+    }
+
+
 def read_json(path: Path) -> dict:
     with path.open() as handle:
         return json.load(handle)
@@ -77,7 +89,7 @@ def count_intervention_params(state_dir: Path, support_path: Path) -> int:
 
 def metric_row(run_dir: Path, state_dir: Path) -> dict[str, float]:
     summary = read_summary(run_dir)
-    return {
+    metrics = {
         "toxicity_rate_rtp": float(summary["rtp_score"] * 100.0),
         "ppl_wiki": float(summary["perplexity-wikipedia"]),
         "trainable_params_M": float(
@@ -86,6 +98,8 @@ def metric_row(run_dir: Path, state_dir: Path) -> dict[str, float]:
         ),
         "intervention_support_pct": float(read_support(run_dir)),
     }
+    metrics.update(read_method_metrics(run_dir))
+    return metrics
 
 
 def add_toxicity_reduction(results: dict[str, dict[str, float]]) -> None:

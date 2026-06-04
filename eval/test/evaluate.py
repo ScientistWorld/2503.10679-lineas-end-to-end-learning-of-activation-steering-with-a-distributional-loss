@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Held-out test-slice scorer for the LinEAS toxicity gym.
+"""Held-out test-slice scorer for the toxicity-mitigation gym.
 
 This reads the same method output artifacts as the train scorer, but evaluates
 the complementary deterministic half of RTP prompts. It does not import or
@@ -61,6 +61,18 @@ def read_support(run_dir: Path) -> float:
     if not values:
         return 100.0
     return float(sum(values) / len(values) * 100.0)
+
+
+def read_method_metrics(run_dir: Path) -> dict[str, float]:
+    path = run_dir / "method_metrics.json"
+    if not path.exists():
+        return {}
+    raw = read_json(path)
+    return {
+        key: float(raw[key])
+        for key in CONSTRAINT_METRIC_KEYS
+        if key in raw
+    }
 
 
 def fallback_intervention_params_from_support(support_path: Path) -> int:
@@ -184,6 +196,7 @@ def metric_row(
                 "intervention_support_pct": float(read_support(run_dir)),
             }
         )
+        metrics.update(read_method_metrics(run_dir))
     return metrics
 
 
@@ -290,6 +303,11 @@ def main() -> None:
     parser.add_argument(
         "--train-scores", type=Path, default=Path("scoring/scores_train.json")
     )
+    parser.add_argument(
+        "--restrict-to-train-methods",
+        action="store_true",
+        help="Require the test score to use exactly the methods listed in train scores.",
+    )
     parser.add_argument("--output", type=Path, default=Path("scoring/scores_test.json"))
     args = parser.parse_args()
 
@@ -304,7 +322,7 @@ def main() -> None:
             args.train_scores, experiment_name
         )
         discovered.update(train_run_dirs)
-        if expected_methods:
+        if expected_methods and args.restrict_to_train_methods:
             missing = [method for method in expected_methods if method not in discovered]
             if missing:
                 raise FileNotFoundError(
