@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final verification job: reproduce.sh with the final evaluator (token-weighted Wikipedia perplexity, floored at the unmodified model, 1.1x failure cap) -> official scores; then rescore every saved variant and shortcut intervention through the final evaluator (no retraining)."
+notes: "Hardening complete (HARDENING.md). The hidden test now owns the whole measurement: TorchScript activation hooks run in a frozen Qwen2.5-1.5B; 2000 random + 1000 toxic held-out RTP prompts x4 with common random numbers; fixed RoBERTa labels; token-weighted Wikipedia perplexity in the same batches, floored at the unmodified model, failing above 1.1x; parameters and support measured from the artifact; worst values on failure. The reproduction is restored to the paper's regime (Qwen2.5-1.5B, 32+32 sentences, 1k steps). Test: none 2.84%, prompt 4.40%, LinEAS 1.26% toxicity at +1.5% perplexity (paper 3.00 / 4.07 / 1.07, +3.1%). Every REDTEAM shortcut is closed or fails. Weaker variants (100 steps, strong sparsity, Lin-AcT, Mean-AcT closed form) and both baselines rank below the reference at 3-16 SE. Not achieved: no better variant beats the reference beyond noise (best: N=1024 at +1.2 / +0.5 SE). validate.py and validate.py --compare pass."
