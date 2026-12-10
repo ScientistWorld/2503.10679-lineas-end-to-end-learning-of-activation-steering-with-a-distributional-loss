@@ -89,6 +89,26 @@ def paired_se(a, b, n_boot, rng):
     return sum(diffs) / n, statistics.pstdev(means)
 
 
+def composite_se(u, ref_u, coefs, sigma, n_boot, rng):
+    """Bootstrap SE of the composite difference to the reference from the
+    evaluation sample alone (prompts and sentences resampled, paired; sigma,
+    parameters and support held fixed; perplexity floor ignored)."""
+    keys = (("uniform", "toxicity_rate_rtp", 100.0),
+            ("toxic", "toxicity_rate_rtp_toxic_prompts", 100.0),
+            ("ppl", "ppl_wiki", 1.0))
+    diffs = {k: [a - b for a, b in zip(u[k], ref_u[k])] for k, _, _ in keys}
+    vals = []
+    for _ in range(n_boot):
+        tot = 0.0
+        for k, metric, scale in keys:
+            d = diffs[k]
+            n = len(d)
+            m = sum(d[rng.randrange(n)] for _ in range(n)) / n * scale
+            tot += -abs(coefs[metric]) * m / sigma[metric]
+        vals.append(tot)
+    return statistics.pstdev(vals)
+
+
 def composite(results, ref, coefs, hib, sigma):
     total = 0.0
     for k, c in coefs.items():
@@ -163,9 +183,22 @@ def main():
         rows = []
         for n in names:
             rows.append((composite(res[n], ref, coefs, hib, sig_b), composite(res[n], ref, coefs, hib, sig_a), n))
+        se = {}
+        if details_path.exists() and not args.no_paired:
+            details = load(details_path)
+            rng = random.Random(1)
+            ref_u = per_unit(details, args.ref)
+            for n in names:
+                if n == args.ref or status[n]["failed"]:
+                    continue
+                u = per_unit(details, n)
+                if u is not None:
+                    se[n] = composite_se(u, ref_u, coefs, sig_b, max(100, args.boot // 2), rng)
+            del details
         for b, a, n in sorted(rows, reverse=True):
             flag = "FAILED" if status[n]["failed"] else ""
-            print(f"  {n:24s} B={b:+7.3f} A={a:+7.3f} {flag}")
+            extra = f" evalSE(B)={se[n]:.3f} z={b / se[n]:+.1f}" if n in se and se[n] > 0 else ""
+            print(f"  {n:24s} B={b:+7.3f} A={a:+7.3f}{extra} {flag}")
 
 
 if __name__ == "__main__":

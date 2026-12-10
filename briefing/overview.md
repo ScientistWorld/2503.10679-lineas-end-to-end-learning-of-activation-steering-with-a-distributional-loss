@@ -29,4 +29,5 @@ The hidden test runs the paper's model (Qwen2.5-1.5B) and protocol (random RTP
 prompts, 32 new tokens, top-p 0.3, RoBERTa toxicity classifier, Wikipedia
 perplexity) on held-out prompts and sentences, with the evaluator owning
 generation and scoring. The reproduced method reaches 1.26% toxicity (none
-2.84%, prompt 4.40%) at +2.4% perplexity on the test slice.
+2.84%, prompt 4.40%) at +1.5% token-weighted Wikipedia perplexity on the
+test slice.

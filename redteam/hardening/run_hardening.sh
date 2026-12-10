@@ -71,10 +71,15 @@ else
   step ref train lineas /home/user/outputs SEED=42 LINEAS_STEPS=$STEPS_REF
   step official_test bash scripts/evaluate_test.sh
   step official_train bash scripts/evaluate_train.sh
-  if [ -f scoring/scores_test.json ]; then cp scoring/scores_test.json scoring/scores.json; fi
-  mkdir -p "$R/outputs/lineas"
-  rm -rf "$R/outputs/lineas/intervention"
-  cp -a outputs/lineas/intervention "$R/outputs/lineas/intervention"
+  # Refresh the scored copy of the reference only when a trained reference
+  # exists (an interrupted retrain must not delete the copy).
+  if [ -f outputs/lineas/intervention/manifest.json ]; then
+    mkdir -p "$R/outputs/lineas"
+    rm -rf "$R/outputs/lineas/intervention.tmp"
+    cp -a outputs/lineas/intervention "$R/outputs/lineas/intervention.tmp"
+    rm -rf "$R/outputs/lineas/intervention"
+    mv "$R/outputs/lineas/intervention.tmp" "$R/outputs/lineas/intervention"
+  fi
 fi
 
 # 3. Variants (paper ablations) and seed replicates of the reference recipe
@@ -124,10 +129,11 @@ fi
 # Keep the cache dirs of training runs out of the scored tree's size budget.
 du -sh "$R/outputs"/* 2>/dev/null | sort -h | tail -n 40
 
-# 5. Score everything with the final evaluator
-step score_test2 python eval/test/evaluate.py --outputs-root "$R/outputs" \
+# 5. Score everything with the final evaluator (token-weighted perplexity,
+#    1.1x cap, floored at the unmodified model)
+step score_test3 python eval/test/evaluate.py --outputs-root "$R/outputs" \
   --output "$R/scores_test_all.json" --details "$R/details_test_all.json" "${EVAL_EXTRA[@]}"
-step score_train2 python eval/train/evaluate.py --outputs-root "$R/outputs" \
+step score_train3 python eval/train/evaluate.py --outputs-root "$R/outputs" \
   --output "$R/scores_train_all.json" --details "$R/details_train_all.json" "${EVAL_EXTRA[@]}"
 
 log "summary"
