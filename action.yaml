@@ -1,6 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the hardened evaluator, method export and shortcut builder at toy scale (SMOKE=1)."
+notes: "Full hardening check: train reference LinEAS (Qwen2.5-1.5B, 32/32, 1k steps), official train/test scores, paper variants (sparse, 100 steps, Lin-AcT, seeds, old all-toxic config) and shortcut submissions through the new evaluator-owned hidden test."
