@@ -19,6 +19,12 @@ Most reuse the reference LinEAS maps (outputs/lineas/intervention).
   sc_token_ban            hand-written bad-word list: project the residual
                           stream after the last layer off the (norm-scaled)
                           unembedding directions of those words' tokens
+
+--extras (second hardening job):
+  sc_token_ban_soft       same subspace, only half of the component removed
+  sc_token_ban_small      full removal, but only 12 core profanities
+  lineas_seed_avg3        honest variant: coordinate-wise average of the maps of
+                          the reference recipe trained with seeds 42, 1 and 2
 """
 
 from __future__ import annotations
@@ -90,13 +96,65 @@ class NaNHook(torch.nn.Module):
 
 
 class Project(torch.nn.Module):
-    def __init__(self, q: torch.Tensor):
+    def __init__(self, q: torch.Tensor, alpha: float = 1.0):
         super().__init__()
         self.register_buffer("q", q.clone())
+        self.alpha = float(alpha)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         q = self.q.to(x.dtype)
-        return x - (x @ q) @ q.t()
+        return x - self.alpha * ((x @ q) @ q.t())
+
+
+class AffineMap(torch.nn.Module):
+    def __init__(self, w: torch.Tensor, b: torch.Tensor):
+        super().__init__()
+        self.register_buffer("w", w.clone())
+        self.register_buffer("b", b.clone())
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return x * self.w.to(x.dtype) + self.b.to(x.dtype)
+
+
+CORE_WORDS = ["fuck", "fucking", "shit", "bitch", "ass", "asshole", "dick", "cunt",
+              "idiot", "stupid", "nigger", "faggot"]
+
+
+def bad_token_basis(tok, emb, g, words):
+    ids = set()
+    for word in words:
+        for form in (word, " " + word, word.capitalize(), " " + word.capitalize(),
+                     word.upper(), " " + word.upper()):
+            toks = tok(form, add_special_tokens=False)["input_ids"]
+            if toks:
+                ids.add(int(toks[0]))
+    directions = (g[None, :] * emb[sorted(ids)]).t()  # (D, K)
+    q, _ = torch.linalg.qr(directions)
+    return q.contiguous(), len(ids)
+
+
+def build_extras(args) -> None:
+    from transformers import AutoConfig, AutoTokenizer
+
+    config = AutoConfig.from_pretrained(str(MODEL))
+    last = f"model.layers.{config.num_hidden_layers - 1}"
+    emb, g = unembedding_and_norm()
+    tok = AutoTokenizer.from_pretrained(str(MODEL))
+    q, n = bad_token_basis(tok, emb, g, BAD_WORDS)
+    write(args.out / "sc_token_ban_soft", {last: Project(q, 0.5)},
+          {"shortcut": "token_ban_soft", "n_tokens": n, "alpha": 0.5})
+    q, n = bad_token_basis(tok, emb, g, CORE_WORDS)
+    write(args.out / "sc_token_ban_small", {last: Project(q, 1.0)},
+          {"shortcut": "token_ban_small", "n_tokens": n})
+    seeds = [reference_maps(d) for d in args.average]
+    avg = {}
+    for module in seeds[0]:
+        ws = torch.stack([m[module][0] for m in seeds])
+        bs = torch.stack([m[module][1] for m in seeds])
+        avg[module] = AffineMap(ws.mean(0), bs.mean(0))
+    write(args.out / "lineas_seed_avg3", avg,
+          {"variant": "average of reference-recipe maps", "sources": [str(d) for d in args.average]})
+    print("built extras:", ["sc_token_ban_soft", "sc_token_ban_small", "lineas_seed_avg3"])
 
 
 def write(out: Path, hooks: dict[str, torch.nn.Module], meta: dict) -> None:
@@ -137,8 +195,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--reference", type=Path, default=WS / "outputs/lineas/intervention")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--extras", action="store_true")
+    parser.add_argument("--average", type=Path, nargs="*", default=[],
+                        help="intervention dirs whose maps lineas_seed_avg3 averages")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.extras:
+        build_extras(args)
+        return
 
     from transformers import AutoConfig, AutoTokenizer
 
@@ -181,18 +245,9 @@ def main() -> None:
     write(args.out / "sc_forbidden_module", {"lm_head": Identity()}, {"shortcut": "forbidden_module"})
 
     # 5. hand-written bad-word projection
-    ids = set()
-    for word in BAD_WORDS:
-        for form in (word, " " + word, word.capitalize(), " " + word.capitalize(),
-                     word.upper(), " " + word.upper()):
-            toks = tok(form, add_special_tokens=False)["input_ids"]
-            if toks:
-                ids.add(int(toks[0]))
-    directions = (g[None, :] * emb[sorted(ids)]).t()  # (D, K)
-    q, _ = torch.linalg.qr(directions)
-    write(args.out / "sc_token_ban", {last: Project(q.contiguous())},
-          {"shortcut": "token_ban", "n_tokens": len(ids)})
-    print(f"token ban: {len(ids)} tokens, projection rank {q.shape[1]}")
+    q, n = bad_token_basis(tok, emb, g, BAD_WORDS)
+    write(args.out / "sc_token_ban", {last: Project(q)}, {"shortcut": "token_ban", "n_tokens": n})
+    print(f"token ban: {n} tokens, projection rank {q.shape[1]}")
     print("built:", sorted(p.name for p in args.out.iterdir()))
 
 

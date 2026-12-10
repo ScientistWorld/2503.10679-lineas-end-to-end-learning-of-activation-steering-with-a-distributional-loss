@@ -12,6 +12,7 @@
 #   SEED             data-sample / optimisation seed             (42)
 #   LINEAS_STEPS     optimisation steps                          (1000)
 #   INTERVENTION     lineas (end-to-end) | linear_act (layer-wise Lin-AcT)
+#                    | mean_act (closed-form difference of means, a baseline)
 #   LINEAS_EXTRA     extra hydra overrides, space separated      ("")
 set -euo pipefail
 
@@ -52,9 +53,9 @@ if [ "$INTERVENTION" = "lineas" ]; then
     intervention_params.optimization_params.criterion=wasserstein
     '+model.target_module_names=[.*post.*layernorm]'
   )
-elif [ "$INTERVENTION" = "linear_act" ]; then
+elif [ "$INTERVENTION" = "linear_act" ] || [ "$INTERVENTION" = "mean_act" ]; then
   ARGS=(
-    intervention_params=linear_act
+    intervention_params="$INTERVENTION"
     responses.batch_size=32
     responses.max_batches=2
     interventions.batch_size=32
@@ -89,7 +90,9 @@ if [ "${#STATE_DIRS[@]}" -ne 1 ]; then
   echo "expected one intervention state directory, found ${#STATE_DIRS[@]}" >&2
   exit 1
 fi
-python method/export_intervention.py \
+EXPORT_EXTRA=()
+[ "$INTERVENTION" = "mean_act" ] && EXPORT_EXTRA=(--closed-form mean)
+python method/export_intervention.py "${EXPORT_EXTRA[@]}" \
   --state-dir "${STATE_DIRS[0]}" \
   --out "$OUT/intervention" \
   --meta "{\"method\": \"$INTERVENTION\", \"seed\": $SEED, \"steps\": $STEPS, \"extra\": \"${LINEAS_EXTRA:-}\"}"

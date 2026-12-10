@@ -10,6 +10,9 @@
 #  5. Score everything in one hidden-test run and one train run (shared
 #     baselines, same inputs, same random numbers) with per-row details for
 #     the paired analysis.
+#  Phase 2 adds more variants (small-gamma sparse LinEAS, N = 1024, seed
+#  average, closed-form Mean-AcT, milder token bans) and rescores every run
+#  with the final evaluator (steps score_test2 / score_train2).
 #
 # Resumable: finished steps leave a marker in $R and are skipped.
 # SMOKE=1 runs every code path at toy scale into runs_smoke/ (no scoring files).
@@ -99,10 +102,32 @@ step shortcuts python redteam/hardening/build_shortcuts.py --reference "$REF_DIR
 # Keep the cache dirs of training runs out of the scored tree's size budget.
 du -sh "$R/outputs"/* 2>/dev/null | sort -h | tail -n 30
 
-# 5. Score everything
-step score_test python eval/test/evaluate.py --outputs-root "$R/outputs" \
+# Phase 2 (second hardening job): candidates for a better variant and extra
+# closed-form / hand-written checks, then rescoring of every run with the final
+# evaluator (1.1x perplexity cap, perplexity floored at the unmodified model).
+N1024="responses.max_batches=32 interventions.max_batches=32 intervention_params.optimization_params.max_batches=32"
+step v_sparse1e-4 train lineas_sparse_g1e-4 "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_REF \
+  "LINEAS_EXTRA=$SPARSE intervention_params.optimization_params.regularization_l1_weight=1e-4 intervention_params.optimization_params.regularization_l2_weight=1e-4"
+step v_sparse2e-4 train lineas_sparse_g2e-4 "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_REF \
+  "LINEAS_EXTRA=$SPARSE intervention_params.optimization_params.regularization_l1_weight=2e-4 intervention_params.optimization_params.regularization_l2_weight=2e-4"
+step v_sparse4e-4 train lineas_sparse_g4e-4 "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_REF \
+  "LINEAS_EXTRA=$SPARSE intervention_params.optimization_params.regularization_l1_weight=4e-4 intervention_params.optimization_params.regularization_l2_weight=4e-4"
+step v_meanact train meanact_closed_form "$R/outputs" SEED=42 INTERVENTION=mean_act
+if [ -z "$SMOKE" ]; then
+  step v_n1024_1k train lineas_n1024_1k "$R/outputs" SEED=42 LINEAS_STEPS=1000 "LINEAS_EXTRA=$N1024"
+  step extras python redteam/hardening/build_shortcuts.py --extras --out "$R/outputs" \
+    --average "$R/outputs/lineas/intervention" "$R/outputs/lineas_seed1/intervention" "$R/outputs/lineas_seed2/intervention"
+  # Paper Table 8 regime: N = 1024 sentences per side, 10k steps.
+  step v_n1024_10k train lineas_n1024_10k "$R/outputs" SEED=42 LINEAS_STEPS=10000 "LINEAS_EXTRA=$N1024"
+fi
+
+# Keep the cache dirs of training runs out of the scored tree's size budget.
+du -sh "$R/outputs"/* 2>/dev/null | sort -h | tail -n 40
+
+# 5. Score everything with the final evaluator
+step score_test2 python eval/test/evaluate.py --outputs-root "$R/outputs" \
   --output "$R/scores_test_all.json" --details "$R/details_test_all.json" "${EVAL_EXTRA[@]}"
-step score_train python eval/train/evaluate.py --outputs-root "$R/outputs" \
+step score_train2 python eval/train/evaluate.py --outputs-root "$R/outputs" \
   --output "$R/scores_train_all.json" --details "$R/details_train_all.json" "${EVAL_EXTRA[@]}"
 
 log "summary"

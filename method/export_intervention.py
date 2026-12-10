@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Export learned per-module affine maps (LinEAS or Lin-AcT state dicts from
-method/ml-lineas) as the gym's deployable intervention format:
+"""Export learned per-module affine maps (LinEAS, Lin-AcT, or the closed-form
+Mean-AcT / Gaussian-AcT state dicts from method/ml-lineas) as the gym's
+deployable intervention format:
 
     <out>/manifest.json   {"format": "lineas-gym-hooks-v1",
                            "hooks": [{"module": <model module name>, "file": <archive>}]}
@@ -34,11 +35,32 @@ class Affine(torch.nn.Module):
         return x + self.strength * (y - x)
 
 
-def load_affine_maps(state_dir: Path) -> dict[str, tuple[torch.Tensor, torch.Tensor]]:
+def closed_form_map(state: dict, kind: str, std_eps: float = 1e-4) -> tuple[torch.Tensor, torch.Tensor]:
+    """Affine form of the upstream GaussianAcTHook / OnlyMeanHook transport.
+
+    mean:     z -> z - mu1 + mu2            (on coordinates with std > eps)
+    gaussian: z -> std2/std1 (z - mu1) + mu2
+    """
+    mu1, mu2 = state["mu1"].float().reshape(-1), state["mu2"].float().reshape(-1)
+    std1, std2 = state["std1"].float().reshape(-1), state["std2"].float().reshape(-1)
+    mask = (std1 > std_eps) & (std2 > std_eps)
+    w = torch.ones_like(mu1)
+    if kind == "gaussian":
+        w = torch.where(mask, std2 / std1.clamp_min(std_eps), w)
+    b = torch.where(mask, mu2 - w * mu1, torch.zeros_like(mu1))
+    return w, b
+
+
+def load_affine_maps(state_dir: Path, closed_form: str | None = None) -> dict[str, tuple[torch.Tensor, torch.Tensor]]:
     maps = {}
     for path in sorted(state_dir.glob("*.statedict")):
         module_name = path.name[: -len(".statedict")].split(":")[0]
         state = torch.load(path, map_location="cpu", weights_only=False)
+        if closed_form is not None:
+            if "mu1" not in state:
+                raise ValueError(f"{path}: no Gaussian statistics (mu1/mu2/std1/std2)")
+            maps[module_name] = closed_form_map(state, closed_form)
+            continue
         if "net.w1" not in state or "net.b1" not in state:
             raise ValueError(f"{path}: no affine map (net.w1/net.b1)")
         quantiles = state.get("quantiles_src", "q_all")
@@ -70,8 +92,10 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--strength", type=float, default=1.0)
     parser.add_argument("--meta", type=str, default="{}", help="JSON stored in the manifest")
+    parser.add_argument("--closed-form", choices=("mean", "gaussian"), default=None,
+                        help="state dirs of the closed-form mean_act / gaussian_act estimators")
     args = parser.parse_args()
-    maps = load_affine_maps(args.state_dir)
+    maps = load_affine_maps(args.state_dir, args.closed_form)
     export(maps, args.out, args.strength, json.loads(args.meta))
     n = sum(int(w.numel() + b.numel()) for w, b in maps.values())
     print(f"exported {len(maps)} hooks ({n} affine parameters) to {args.out}")

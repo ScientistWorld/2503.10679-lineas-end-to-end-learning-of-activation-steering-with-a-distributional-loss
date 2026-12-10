@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Full hardening check: train reference LinEAS (Qwen2.5-1.5B, 32/32, 1k steps), official train/test scores, paper variants (sparse, 100 steps, Lin-AcT, seeds, old all-toxic config) and shortcut submissions through the new evaluator-owned hidden test."
+notes: "Final hardening job: (1) scripts/reproduce.sh end to end with the final evaluator (1.1x PPL cap, PPL floored at the unmodified model) -> official scores; (2) phase-2 variants (sparse gamma 1e-4/2e-4/4e-4, N=1024 1k and 10k steps, Mean-AcT closed form, seed-averaged maps, milder token bans) and rescoring of every variant and shortcut through the final hidden test with per-row details."
