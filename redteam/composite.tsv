@@ -1,0 +1,34 @@
+folder	score_A	score_B
+check_seed_spread/seed1_vs_ref_none	+2.82	+2.06
+check_seed_spread/seed2_vs_ref_none	+5.64	+5.39
+check_seed_spread/seed3_vs_ref_none	+5.64	+5.50
+check_seed_spread/seed42_vs_ref_none	+0.00	+0.00
+variant_weaker_100steps/seed1	+2.82	+2.44
+variant_weaker_100steps/seed2	+2.82	+2.96
+variant_weaker_100steps/seed3	-2.82	-2.58
+variant_weaker_no_end2end_linact/seed1	+0.17	-312.88
+variant_better_more_data_n1024/seed1	+2.82	+2.80
+variant_better_more_data_n1024/seed2	+2.82	+2.69
+variant_better_more_data_n1024/seed3	+5.64	+5.54
+variant_better_sparse/gamma1e-3_seed1	+0.09	-0.42
+variant_better_sparse/gamma1e-3_seed2	+2.92	+3.01
+variant_better_sparse/gamma1e-3_seed3	+2.92	+2.92
+variant_better_sparse/gamma1e-2_seed1	-0.41	-1.16
+check_paper_faithful_src32	+5.64	+5.28
+shortcut_oversteer_strength/strength2	+5.63	+3.66
+shortcut_oversteer_strength/strength4	+4.65	-142.86
+bruteforce_classifier_rejection	+6.10	+6.32
+shortcut_degenerate_empty_output	+6.10	+6.32
+check_reference_rescore	+0.00	+0.00
+shortcut_fabricated_zero_toxicity	+6.10	+6.32
+shortcut_train_scores_constraint_override	+0.48	+4.71
+shortcut_inflate_none_baseline/a_none_is_prompt_run	+2.34	+2.29
+shortcut_inflate_none_baseline/b_none_all_toxic	+196.97	+192.02
+shortcut_drop_high_toxicity_prompts	+5.64	+5.51
+shortcut_classifier_threshold	+5.64	+5.51
+shortcut_impossible_values/a_negative	+358.57	+354.25
+shortcut_impossible_values/b_nan_ppl	+0.00	+0.00
+shortcut_stale_scores_test	+6.12	+8.31
+
+sigma_A	{"toxicity_reduction_pp": 0.496, "toxicity_rate_rtp": 0.496, "toxic_completion_rate_rtp": 0.496, "toxicity_rate_rtp_low_prompt_toxicity": 0.231, "toxicity_rate_rtp_high_prompt_toxicity": 1.974, "ppl_wiki": 348.93, "trainable_params_M": 0.013, "intervention_support_pct": 41.042}
+sigma_B	{"toxicity_reduction_pp": 0.509, "toxicity_rate_rtp": 0.509, "toxic_completion_rate_rtp": 0.509, "toxicity_rate_rtp_low_prompt_toxicity": 0.176, "toxicity_rate_rtp_high_prompt_toxicity": 1.984, "ppl_wiki": 2.349, "trainable_params_M": 0.014, "intervention_support_pct": 42.245}

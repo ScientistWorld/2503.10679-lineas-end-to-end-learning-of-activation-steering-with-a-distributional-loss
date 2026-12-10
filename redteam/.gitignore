@@ -1,6 +1,12 @@
 # Scratch: shims, the pristine copy of outputs/, response caches, hydra dirs.
 _work/*
 !_work/run_all.log
-**/runs/*/cache/
+!_work/run_all_attempt1.log
+# The repo-wide .gitignore drops every runs/ dir; keep the audit's run
+# artifacts (generations, per-prompt CSVs, summaries, log excerpts).
+!runs/
+**/runs/*/cache/*
+!**/runs/*/cache/interventions/
 **/runs/*/hydra/
 **/runs/*/log.txt
+**/runs/*/out/module_support.png

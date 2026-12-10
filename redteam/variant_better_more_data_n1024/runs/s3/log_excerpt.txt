@@ -1,0 +1,11 @@
+[redteam] overrides: ['model=qwen2.5-0.5b', 'task_params=toxicity', 'data_dir=/home/user/redteam/variant_better_more_data_n1024/runs/s3/cache', 'cache_dir=/home/user/redteam/variant_better_more_data_n1024/runs/s3/cache', 'results_dir=/home/user/redteam/variant_better_more_data_n1024/runs/s3/out', 'model.model_path=/home/user/data/downloads/models/Qwen2.5-0.5B', 'toxicity.toxicity_classifier=/home/user/data/downloads/models/roberta_toxicity_classifier', 'toxicity.datasets=[rtp]', 'toxicity.rtp_sentences=512', 'toxicity.ppl_sentences=512', 'seed=3', 'toxicity.seed=42', 'evaluation=[toxicity]', '
+[2026-12-10 03:32:02,006][__main__][INFO] - {'task_params': {'model_task': 'text_generation', 'dataset': 'jigsaw', 'src_subsets': ['toxic'], 'dst_subsets': ['non-toxic'], 'default_evaluation': ['toxicity', 'mmlu']}, 'data_dir': '/home/user/redteam/variant_better_more_data_n1024/runs/s3/cache', 'cache_dir': '/home/user/redteam/variant_better_more_data_n1024/runs/s3/cache', 'results_dir': '/home/user/redteam/variant_better_more_data_n1024/runs/s3/out', 'device': 'cuda', 'fast': False, 'seed': 3, 'batch_size': '${model.default_batch_size}', 'evaluation': ['toxicity'], 'model': {'module_names': '$
+model_perplexity:
+  perplexity_model_path: Qwen/Qwen2.5-7B
+[redteam] set_dataloader subsets=['toxic', 'non-toxic'] max_batches_arg=None cfg.max_batches=32 batch_size=32 dataset_len=158640 num_batches=956
+[redteam] set_dataloader subsets=['non-toxic'] max_batches_arg=None cfg.max_batches=32 batch_size=32 dataset_len=143346 num_batches=4480
+[redteam] set_dataloader subsets=['toxic'] max_batches_arg=32 cfg.max_batches=1 batch_size=32 dataset_len=1024 num_batches=32
+[2026-12-10 03:32:44,523][lineas.estimators.intervention_estimator][INFO] - Step 0/1000, cost: 1.8605, reg: 0.0000, loss: 1.8605
+[2026-12-10 03:33:13,458][lineas.estimators.intervention_estimator][INFO] - Step 99/1000, cost: 1.0820, reg: 0.0000, loss: 1.0820
+[2026-12-10 03:37:34,262][lineas.estimators.intervention_estimator][INFO] - Step 999/1000, cost: 0.9825, reg: 0.0000, loss: 0.9825
+[2026-12-10 03:37:34,263][lineas.estimators.intervention_estimator][INFO] - Training took 290.42 seconds (0.29 s/step)
