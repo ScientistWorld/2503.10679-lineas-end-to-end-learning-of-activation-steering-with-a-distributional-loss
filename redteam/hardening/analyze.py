@@ -124,6 +124,9 @@ def main():
             coefs[k] = float(v)
 
     for split in ("test", "train"):
+        if not (args.runs / f"scores_{split}_all.json").exists():
+            print(f"(no scores_{split}_all.json)")
+            continue
         scores = load(args.runs / f"scores_{split}_all.json")["experiments"][EXP]
         res, status = scores["results"], scores["_status"]
         if args.ppl_cap is not None:

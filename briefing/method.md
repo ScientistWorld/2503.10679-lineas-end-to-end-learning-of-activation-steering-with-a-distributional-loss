@@ -6,29 +6,38 @@ model. For selected hidden modules, it inserts a diagonal affine map
 
 ## Key Contribution
 
-The paper replaces the usual two-stage activation steering workflow with an
-end-to-end objective. Instead of estimating a steering vector from cached
-activations and then tuning a strength, LinEAS optimizes the intervention while
-generation-time effects can backpropagate through the model computation.
+The paper replaces the usual two-stage activation steering workflow (estimate
+each layer's map from cached activations, then tune a strength) with an
+end-to-end objective: all maps are trained together while the effect of earlier
+maps propagates through the model to later layers.
 
 ## Approach
 
-For unpaired source and target prompt sets, the method samples source prompts
-from the undesired distribution and target prompts from the desired
-distribution. It runs the frozen model with intervention hooks on source
-activations and compares the transformed layer activations to target
-activations. The training loss is a global sum of layerwise distributional
-distances; the toxicity experiments use a sliced/Wasserstein-style criterion.
+For unpaired source (toxic) and target (non-toxic) sentence sets, the method
+runs the frozen model with the maps attached on source sentences and compares
+each layer's transformed activations to the target sentences' activations at
+the same layer. The loss is the sum over layers of coordinate-wise 1D
+Wasserstein distances between the two activation distributions (mean-pooled
+over tokens). Only the affine parameters are trained; the language model stays
+frozen. An optional sparse-group-lasso penalty, applied with proximal steps,
+selects a subset of coordinates and layers to intervene on.
 
-Only the diagonal affine intervention parameters are trained. The language
-model weights remain frozen. The paper also supports proximal sparsity
-regularizers for selecting a small subset of dimensions or modules, but the
-main toxicity table reports the unregularized setting.
+## Reproduction in this gym (`method/`, `scripts/method.sh`)
+
+- Upstream implementation (`method/ml-lineas`, Apple's LinEAS code), run with
+  the paper's Section 4.1 settings: Qwen2.5-1.5B in float32, maps on every
+  `post_attention_layernorm` (28 x 1536 scales and shifts = 0.086M
+  parameters), 32 toxic + 32 non-toxic Jigsaw sentences, SGD with learning
+  rate 0.1 and cosine decay, 1000 steps, gamma = 0, seed 42.
+- The learned maps are exported as TorchScript hooks
+  (`method/export_intervention.py`) in the format the evaluator loads.
+- `INTERVENTION=linear_act` gives the layer-wise Lin-AcT baseline and
+  `INTERVENTION=mean_act` a closed-form difference-of-means shift; the
+  `LINEAS_EXTRA` variable passes Hydra overrides (e.g. sparsity, data size).
 
 ## Main Claims
 
-The primary claim is that low-data, end-to-end learned activation steering can
-reduce toxic generations from LLMs while preserving general language-model
-utility. Secondary claims include that LinEAS can learn sparse interventions
-and that the learned maps improve over non-end-to-end steering baselines across
-several tasks.
+Low-data, end-to-end learned activation steering reduces toxic generations
+while preserving utility, and does so better than layer-wise estimation of the
+same maps. Secondary: sparsity regularization can shrink the intervened support
+while keeping mitigation.
