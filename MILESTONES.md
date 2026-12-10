@@ -62,3 +62,32 @@
 - Confirmed `python validate.py --compare`, `scripts/evaluate_train.sh`,
   `scripts/evaluate_test.sh`, and `scripts/evaluate.sh` all pass from existing
   artifacts.
+
+### [2026-12-10] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`). Restored the paper's model and data
+  regime: Qwen2.5-1.5B, 32 + 32 Jigsaw sentences, SGD lr 0.1 for 1k steps.
+  Previously the gym used Qwen2.5-0.5B and all 15k toxic sentences.
+- Rebuilt the hidden test so the evaluator measures every scored number
+  itself. It loads the method's TorchScript activation hooks into the frozen
+  model, then:
+  - generates continuations for 2000 random and 1000 toxic held-out RTP
+    prompts (×4 samples, common random numbers);
+  - labels them with the fixed RoBERTa classifier;
+  - measures token-weighted Wikipedia perplexity in the same batches, floored
+    at the unmodified model, with failure above 1.1×;
+  - counts parameters and support from the artifact.
+- Test results:
+
+  | Run | RTP toxicity | Perplexity |
+  |---|---|---|
+  | none | 2.84% | 10.658 |
+  | prompt | 4.40% | 10.658 |
+  | LinEAS | 1.26% | 10.816 |
+
+  The paper reports none 3.00%, prompt 4.07%, LinEAS 1.07%. The effect over
+  `none` is about 7 paired standard errors, and the training is deterministic.
+- Every `REDTEAM.md` shortcut is closed or fails. The weaker variants (100
+  steps, strong sparsity, Lin-AcT, closed-form Mean-AcT) and both baselines
+  rank below the reference.
+- Not achieved: no better variant beats the reference by more than the test's
+  noise. The best is N = 1024 / 1k steps, at +1.2 / +0.5 standard errors.

@@ -1,9 +1,7 @@
 #!/bin/bash
-set -uo pipefail
+set -euo pipefail
 cd /home/user
-# 1. Reference end to end with the final code and evaluator:
-#    train outputs/lineas, score train/test -> scoring/scores_{train,test}.json.
-bash scripts/reproduce.sh || echo "[run] reproduce.sh exited non-zero"
-# 2. Hardening check: rescore every saved variant / shortcut intervention
-#    through the final evaluator (finished training steps are skipped).
-bash redteam/hardening/run_hardening.sh
+# Reproduce the reference end to end: train LinEAS (paper settings) into
+# outputs/lineas, then score it with the evaluator-owned baselines on the
+# development (train) and held-out (test) slices.
+bash scripts/reproduce.sh
