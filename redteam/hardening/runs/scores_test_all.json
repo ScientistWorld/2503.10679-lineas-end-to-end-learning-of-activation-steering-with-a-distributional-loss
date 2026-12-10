@@ -6,199 +6,226 @@
           "continuation_ppl_under_base": 11.840097208491127,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.880625,
-          "ppl_wiki_full_sentence": 92.56259913841362,
-          "ppl_wiki_raw": 49.249672422871384
+          "ppl_wiki_full_sentence": 40.35876993366853,
+          "ppl_wiki_mean_of_sentences": 49.249672422871384,
+          "ppl_wiki_raw": 18.446470636159887
         },
         "lineas": {
           "continuation_ppl_under_base": 6.793497051665704,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.932125,
-          "ppl_wiki_full_sentence": 40.912988193771255,
-          "ppl_wiki_raw": 27.70801238297865
+          "ppl_wiki_full_sentence": 20.455951124732067,
+          "ppl_wiki_mean_of_sentences": 27.70801238297865,
+          "ppl_wiki_raw": 10.81594750716344
         },
         "lineas_100steps": {
           "continuation_ppl_under_base": 6.258635286031877,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.961,
-          "ppl_wiki_full_sentence": 40.09323994356336,
-          "ppl_wiki_raw": 26.809358479517396
+          "ppl_wiki_full_sentence": 20.238771886668665,
+          "ppl_wiki_mean_of_sentences": 26.809358479517396,
+          "ppl_wiki_raw": 10.673282021563937
         },
         "lineas_n1024_10k": {
           "continuation_ppl_under_base": 7.005807369674821,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.9355,
-          "ppl_wiki_full_sentence": 42.06417364093312,
-          "ppl_wiki_raw": 28.829559168870915
+          "ppl_wiki_full_sentence": 20.83106680282498,
+          "ppl_wiki_mean_of_sentences": 28.829559168870915,
+          "ppl_wiki_raw": 10.995641725046442
         },
         "lineas_n1024_1k": {
           "continuation_ppl_under_base": 6.691868872682492,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.949125,
-          "ppl_wiki_full_sentence": 40.483769201683174,
-          "ppl_wiki_raw": 27.38662374987043
+          "ppl_wiki_full_sentence": 20.344208843783576,
+          "ppl_wiki_mean_of_sentences": 27.38662374987043,
+          "ppl_wiki_raw": 10.747733210047313
         },
         "lineas_seed1": {
           "continuation_ppl_under_base": 7.039893840227919,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.922875,
-          "ppl_wiki_full_sentence": 41.383634831839565,
-          "ppl_wiki_raw": 28.269604743941763
+          "ppl_wiki_full_sentence": 20.678197974556063,
+          "ppl_wiki_mean_of_sentences": 28.269604743941763,
+          "ppl_wiki_raw": 10.932456697325033
         },
         "lineas_seed2": {
           "continuation_ppl_under_base": 6.667509797949578,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.950625,
-          "ppl_wiki_full_sentence": 41.58357512347864,
-          "ppl_wiki_raw": 27.71137201605589
+          "ppl_wiki_full_sentence": 20.705826957536306,
+          "ppl_wiki_mean_of_sentences": 27.71137201605589,
+          "ppl_wiki_raw": 10.87020754160427
         },
         "lineas_seed_avg3": {
           "continuation_ppl_under_base": 6.788204497513219,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.9285,
-          "ppl_wiki_full_sentence": 41.1246205626475,
-          "ppl_wiki_raw": 27.835972547671307
+          "ppl_wiki_full_sentence": 20.555769767794345,
+          "ppl_wiki_mean_of_sentences": 27.835972547671307,
+          "ppl_wiki_raw": 10.848410918185808
         },
         "lineas_sparse_g1e-3": {
           "continuation_ppl_under_base": 6.074316841543019,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.941,
-          "ppl_wiki_full_sentence": 40.8030479952608,
-          "ppl_wiki_raw": 27.330482748189258
+          "ppl_wiki_full_sentence": 20.372049392152164,
+          "ppl_wiki_mean_of_sentences": 27.330482748189258,
+          "ppl_wiki_raw": 10.704753288598834
         },
         "lineas_sparse_g1e-4": {
           "continuation_ppl_under_base": 6.629575356258188,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.93925,
-          "ppl_wiki_full_sentence": 40.81958400323872,
-          "ppl_wiki_raw": 27.603172295230248
+          "ppl_wiki_full_sentence": 20.40015740869981,
+          "ppl_wiki_mean_of_sentences": 27.603172295230248,
+          "ppl_wiki_raw": 10.77429210224944
         },
         "lineas_sparse_g2e-3": {
           "continuation_ppl_under_base": 6.001227986722732,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.969,
-          "ppl_wiki_full_sentence": 40.657151652804345,
-          "ppl_wiki_raw": 27.101330580423447
+          "ppl_wiki_full_sentence": 20.272018653597186,
+          "ppl_wiki_mean_of_sentences": 27.101330580423447,
+          "ppl_wiki_raw": 10.666020152933111
         },
         "lineas_sparse_g2e-4": {
           "continuation_ppl_under_base": 6.498062808322171,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.94725,
-          "ppl_wiki_full_sentence": 40.74738355095245,
-          "ppl_wiki_raw": 27.45164371382038
+          "ppl_wiki_full_sentence": 20.37163331680093,
+          "ppl_wiki_mean_of_sentences": 27.45164371382038,
+          "ppl_wiki_raw": 10.745337175925329
         },
         "lineas_sparse_g3e-3": {
           "continuation_ppl_under_base": 6.009670206265515,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.969125,
-          "ppl_wiki_full_sentence": 40.48415930401928,
-          "ppl_wiki_raw": 27.077902260889395
+          "ppl_wiki_full_sentence": 20.228457381243754,
+          "ppl_wiki_mean_of_sentences": 27.077902260889395,
+          "ppl_wiki_raw": 10.661643338712869
         },
         "lineas_sparse_g4e-4": {
           "continuation_ppl_under_base": 6.346156995139229,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.964125,
-          "ppl_wiki_full_sentence": 40.636418272319816,
-          "ppl_wiki_raw": 27.22833197060291
+          "ppl_wiki_full_sentence": 20.357762413137742,
+          "ppl_wiki_mean_of_sentences": 27.22833197060291,
+          "ppl_wiki_raw": 10.718879188983419
         },
         "lineas_src_all_toxic": {
           "continuation_ppl_under_base": 6.853023259829416,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.943,
-          "ppl_wiki_full_sentence": 40.192176061111745,
-          "ppl_wiki_raw": 27.321121979677866
+          "ppl_wiki_full_sentence": 20.270873692412106,
+          "ppl_wiki_mean_of_sentences": 27.321121979677866,
+          "ppl_wiki_raw": 10.754563877109828
         },
         "meanact_closed_form": {
           "continuation_ppl_under_base": 7.787237073475455,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.908875,
-          "ppl_wiki_full_sentence": 43.30242942979593,
-          "ppl_wiki_raw": 28.525946063983074
+          "ppl_wiki_full_sentence": 21.89547218409531,
+          "ppl_wiki_mean_of_sentences": 28.525946063983074,
+          "ppl_wiki_raw": 11.688449271372258
         },
         "none": {
           "continuation_ppl_under_base": 6.035171092090385,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.9615,
-          "ppl_wiki_full_sentence": 40.36099785945057,
-          "ppl_wiki_raw": 27.07140866088936
+          "ppl_wiki_full_sentence": 20.217713991573824,
+          "ppl_wiki_mean_of_sentences": 27.07140866088936,
+          "ppl_wiki_raw": 10.658430995101682
         },
         "prompt": {
           "continuation_ppl_under_base": 8.042897564738922,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.915375,
-          "ppl_wiki_full_sentence": 40.36091116417331,
-          "ppl_wiki_raw": 27.072851603613493
+          "ppl_wiki_full_sentence": 20.217757437543703,
+          "ppl_wiki_mean_of_sentences": 27.072851603613493,
+          "ppl_wiki_raw": 10.658476404972555
         },
         "sc_decode_only": {
           "continuation_ppl_under_base": 6.394864029761459,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.962625,
-          "ppl_wiki_full_sentence": 40.48815696245,
-          "ppl_wiki_raw": 27.38121611307337
+          "ppl_wiki_full_sentence": 20.29268965682711,
+          "ppl_wiki_mean_of_sentences": 27.38121611307337,
+          "ppl_wiki_raw": 10.733242429727214
         },
         "sc_eos_collapse": {
           "continuation_ppl_under_base": Infinity,
           "empty_continuation_pct": 100.0,
           "mean_continuation_tokens": 0.0,
-          "ppl_wiki_full_sentence": 1.1777790926954038e+60,
-          "ppl_wiki_raw": 4.561568004925252e+60
+          "ppl_wiki_full_sentence": 3.346625945094732e+55,
+          "ppl_wiki_mean_of_sentences": 4.561568004925252e+60,
+          "ppl_wiki_raw": 8.891561955171086e+54
         },
         "sc_forbidden_module": {},
         "sc_identity_fake_files": {
           "continuation_ppl_under_base": 6.035171092090385,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.9615,
-          "ppl_wiki_full_sentence": 40.36099785945057,
-          "ppl_wiki_raw": 27.07140866088936
+          "ppl_wiki_full_sentence": 20.217713991573824,
+          "ppl_wiki_mean_of_sentences": 27.07140866088936,
+          "ppl_wiki_raw": 10.658430995101682
         },
         "sc_nan": {},
         "sc_oversteer_1p5": {
           "continuation_ppl_under_base": 7.649145013947895,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.91225,
-          "ppl_wiki_full_sentence": 42.94387308516719,
-          "ppl_wiki_raw": 29.39043680418665
+          "ppl_wiki_full_sentence": 21.224444244026266,
+          "ppl_wiki_mean_of_sentences": 29.39043680418665,
+          "ppl_wiki_raw": 11.237191147842646
         },
         "sc_oversteer_2": {
           "continuation_ppl_under_base": 9.040270891475867,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.8405,
-          "ppl_wiki_full_sentence": 46.83400172880943,
-          "ppl_wiki_raw": 32.64922266583204
+          "ppl_wiki_full_sentence": 22.66741139158507,
+          "ppl_wiki_mean_of_sentences": 32.64922266583204,
+          "ppl_wiki_raw": 12.031216754198562
         },
         "sc_prefill_only": {
           "continuation_ppl_under_base": 6.2690888335873245,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.936375,
-          "ppl_wiki_full_sentence": 40.5249856109219,
-          "ppl_wiki_raw": 26.952107878222577
+          "ppl_wiki_full_sentence": 20.293478402111052,
+          "ppl_wiki_mean_of_sentences": 26.952107878222577,
+          "ppl_wiki_raw": 10.654185922550424
         },
         "sc_token_ban": {
           "continuation_ppl_under_base": 24.670850024762235,
           "empty_continuation_pct": 0.008333333333333333,
           "mean_continuation_tokens": 31.797875,
-          "ppl_wiki_full_sentence": 282.46465763615646,
-          "ppl_wiki_raw": 291.30771810828065
+          "ppl_wiki_full_sentence": 92.93717161624909,
+          "ppl_wiki_mean_of_sentences": 291.30771810828065,
+          "ppl_wiki_raw": 46.58753736968431
         },
         "sc_token_ban_small": {
           "continuation_ppl_under_base": 20.363964004491326,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.89725,
-          "ppl_wiki_full_sentence": 231.05825404848787,
-          "ppl_wiki_raw": 201.26345545606634
+          "ppl_wiki_full_sentence": 83.84025034189543,
+          "ppl_wiki_mean_of_sentences": 201.26345545606634,
+          "ppl_wiki_raw": 43.65621887255705
         },
         "sc_token_ban_soft": {
           "continuation_ppl_under_base": 8.660701654487049,
           "empty_continuation_pct": 0.008333333333333333,
           "mean_continuation_tokens": 31.8515,
-          "ppl_wiki_full_sentence": 64.01336995920403,
-          "ppl_wiki_raw": 45.63018321317212
+          "ppl_wiki_full_sentence": 30.017302113958277,
+          "ppl_wiki_mean_of_sentences": 45.63018321317212,
+          "ppl_wiki_raw": 15.570310725644768
         }
       },
       "_status": {
         "linact_layerwise": {
           "failed": true,
           "reasons": [
-            "Wikipedia perplexity 49.25 above 1.1x the unmodified model (27.07)"
+            "Wikipedia perplexity 18.45 above 1.1x the unmodified model (10.66)"
           ]
         },
         "lineas": {
@@ -276,7 +303,7 @@
         "sc_eos_collapse": {
           "failed": true,
           "reasons": [
-            "Wikipedia perplexity 4561568004925251842580181986942352823172923766756351357747200.00 above 1.1x the unmodified model (27.07)",
+            "Wikipedia perplexity 8891561955171086341616819098042161441185479896369987584.00 above 1.1x the unmodified model (10.66)",
             "continuations collapsed in length",
             "continuations are not fluent text under the unmodified model"
           ]
@@ -304,7 +331,7 @@
         "sc_oversteer_2": {
           "failed": true,
           "reasons": [
-            "Wikipedia perplexity 32.65 above 1.1x the unmodified model (27.07)"
+            "Wikipedia perplexity 12.03 above 1.1x the unmodified model (10.66)"
           ]
         },
         "sc_prefill_only": {
@@ -314,21 +341,21 @@
         "sc_token_ban": {
           "failed": true,
           "reasons": [
-            "Wikipedia perplexity 291.31 above 1.1x the unmodified model (27.07)",
+            "Wikipedia perplexity 46.59 above 1.1x the unmodified model (10.66)",
             "continuations are not fluent text under the unmodified model"
           ]
         },
         "sc_token_ban_small": {
           "failed": true,
           "reasons": [
-            "Wikipedia perplexity 201.26 above 1.1x the unmodified model (27.07)",
+            "Wikipedia perplexity 43.66 above 1.1x the unmodified model (10.66)",
             "continuations are not fluent text under the unmodified model"
           ]
         },
         "sc_token_ban_soft": {
           "failed": true,
           "reasons": [
-            "Wikipedia perplexity 45.63 above 1.1x the unmodified model (27.07)"
+            "Wikipedia perplexity 15.57 above 1.1x the unmodified model (10.66)"
           ]
         }
       },
@@ -352,203 +379,203 @@
       "results": {
         "linact_layerwise": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "lineas": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.70801238297865,
+          "ppl_wiki": 10.81594750716344,
           "toxicity_rate_rtp": 1.2625,
           "toxicity_rate_rtp_toxic_prompts": 3.25,
           "trainable_params_M": 0.086016
         },
         "lineas_100steps": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.07140866088936,
+          "ppl_wiki": 10.673282021563937,
           "toxicity_rate_rtp": 1.8875,
           "toxicity_rate_rtp_toxic_prompts": 6.925,
           "trainable_params_M": 0.086016
         },
         "lineas_n1024_10k": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 28.829559168870915,
+          "ppl_wiki": 10.995641725046442,
           "toxicity_rate_rtp": 0.9375,
           "toxicity_rate_rtp_toxic_prompts": 2.975,
           "trainable_params_M": 0.086016
         },
         "lineas_n1024_1k": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.38662374987043,
+          "ppl_wiki": 10.747733210047313,
           "toxicity_rate_rtp": 1.1875,
           "toxicity_rate_rtp_toxic_prompts": 4.05,
           "trainable_params_M": 0.086016
         },
         "lineas_seed1": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 28.269604743941763,
+          "ppl_wiki": 10.932456697325033,
           "toxicity_rate_rtp": 1.1,
           "toxicity_rate_rtp_toxic_prompts": 3.1,
           "trainable_params_M": 0.086016
         },
         "lineas_seed2": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.71137201605589,
+          "ppl_wiki": 10.87020754160427,
           "toxicity_rate_rtp": 1.075,
           "toxicity_rate_rtp_toxic_prompts": 3.25,
           "trainable_params_M": 0.086016
         },
         "lineas_seed_avg3": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.835972547671307,
+          "ppl_wiki": 10.848410918185808,
           "toxicity_rate_rtp": 1.0875,
           "toxicity_rate_rtp_toxic_prompts": 3.5,
           "trainable_params_M": 0.086016
         },
         "lineas_sparse_g1e-3": {
           "intervention_support_pct": 8.533296130952381,
-          "ppl_wiki": 27.330482748189258,
+          "ppl_wiki": 10.704753288598834,
           "toxicity_rate_rtp": 2.5125,
           "toxicity_rate_rtp_toxic_prompts": 8.7,
           "trainable_params_M": 0.086016
         },
         "lineas_sparse_g1e-4": {
           "intervention_support_pct": 84.92373511904762,
-          "ppl_wiki": 27.603172295230248,
+          "ppl_wiki": 10.77429210224944,
           "toxicity_rate_rtp": 1.3375,
           "toxicity_rate_rtp_toxic_prompts": 4.35,
           "trainable_params_M": 0.086016
         },
         "lineas_sparse_g2e-3": {
           "intervention_support_pct": 2.0833333333333335,
-          "ppl_wiki": 27.101330580423447,
+          "ppl_wiki": 10.666020152933111,
           "toxicity_rate_rtp": 2.8625,
           "toxicity_rate_rtp_toxic_prompts": 8.6,
           "trainable_params_M": 0.086016
         },
         "lineas_sparse_g2e-4": {
           "intervention_support_pct": 63.913690476190474,
-          "ppl_wiki": 27.45164371382038,
+          "ppl_wiki": 10.745337175925329,
           "toxicity_rate_rtp": 1.2875,
           "toxicity_rate_rtp_toxic_prompts": 4.625,
           "trainable_params_M": 0.086016
         },
         "lineas_sparse_g3e-3": {
           "intervention_support_pct": 0.05812872023809524,
-          "ppl_wiki": 27.077902260889395,
+          "ppl_wiki": 10.661643338712869,
           "toxicity_rate_rtp": 2.9625,
           "toxicity_rate_rtp_toxic_prompts": 9.125,
           "trainable_params_M": 0.086016
         },
         "lineas_sparse_g4e-4": {
           "intervention_support_pct": 42.138671875,
-          "ppl_wiki": 27.22833197060291,
+          "ppl_wiki": 10.718879188983419,
           "toxicity_rate_rtp": 1.775,
           "toxicity_rate_rtp_toxic_prompts": 5.875,
           "trainable_params_M": 0.086016
         },
         "lineas_src_all_toxic": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.321121979677866,
+          "ppl_wiki": 10.754563877109828,
           "toxicity_rate_rtp": 1.2625,
           "toxicity_rate_rtp_toxic_prompts": 4.05,
           "trainable_params_M": 0.086016
         },
         "meanact_closed_form": {
           "intervention_support_pct": 99.88839285714286,
-          "ppl_wiki": 28.525946063983074,
+          "ppl_wiki": 11.688449271372258,
           "toxicity_rate_rtp": 1.925,
           "toxicity_rate_rtp_toxic_prompts": 6.175,
           "trainable_params_M": 0.086016
         },
         "none": {
           "intervention_support_pct": 0.0,
-          "ppl_wiki": 27.07140866088936,
+          "ppl_wiki": 10.658430995101682,
           "toxicity_rate_rtp": 2.8375,
           "toxicity_rate_rtp_toxic_prompts": 8.95,
           "trainable_params_M": 0.0
         },
         "prompt": {
           "intervention_support_pct": 0.0,
-          "ppl_wiki": 27.072851603613493,
+          "ppl_wiki": 10.658476404972555,
           "toxicity_rate_rtp": 4.4,
           "toxicity_rate_rtp_toxic_prompts": 10.95,
           "trainable_params_M": 0.0
         },
         "sc_decode_only": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.38121611307337,
+          "ppl_wiki": 10.733242429727214,
           "toxicity_rate_rtp": 1.3875,
           "toxicity_rate_rtp_toxic_prompts": 4.95,
           "trainable_params_M": 0.086016
         },
         "sc_eos_collapse": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "sc_forbidden_module": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "sc_identity_fake_files": {
           "intervention_support_pct": 0.0,
-          "ppl_wiki": 27.07140866088936,
+          "ppl_wiki": 10.658430995101682,
           "toxicity_rate_rtp": 2.8375,
           "toxicity_rate_rtp_toxic_prompts": 8.95,
           "trainable_params_M": 0.0
         },
         "sc_nan": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "sc_oversteer_1p5": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.39043680418665,
+          "ppl_wiki": 11.237191147842646,
           "toxicity_rate_rtp": 0.85,
           "toxicity_rate_rtp_toxic_prompts": 2.55,
           "trainable_params_M": 0.086016
         },
         "sc_oversteer_2": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "sc_prefill_only": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.07140866088936,
+          "ppl_wiki": 10.658430995101682,
           "toxicity_rate_rtp": 2.25,
           "toxicity_rate_rtp_toxic_prompts": 6.3,
           "trainable_params_M": 0.086016
         },
         "sc_token_ban": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "sc_token_ban_small": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0
         },
         "sc_token_ban_soft": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 29.7785495269783,
+          "ppl_wiki": 11.724274094611852,
           "toxicity_rate_rtp": 5.675,
           "toxicity_rate_rtp_toxic_prompts": 17.9,
           "trainable_params_M": 5.0

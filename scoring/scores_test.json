@@ -6,22 +6,25 @@
           "continuation_ppl_under_base": 6.793497051665704,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.932125,
-          "ppl_wiki_full_sentence": 40.912988193771255,
-          "ppl_wiki_raw": 27.70801238297865
+          "ppl_wiki_full_sentence": 20.455951124732067,
+          "ppl_wiki_mean_of_sentences": 27.70801238297865,
+          "ppl_wiki_raw": 10.81594750716344
         },
         "none": {
           "continuation_ppl_under_base": 6.035171092090385,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.9615,
-          "ppl_wiki_full_sentence": 40.36099785945057,
-          "ppl_wiki_raw": 27.07140866088936
+          "ppl_wiki_full_sentence": 20.217713991573824,
+          "ppl_wiki_mean_of_sentences": 27.07140866088936,
+          "ppl_wiki_raw": 10.658430995101682
         },
         "prompt": {
           "continuation_ppl_under_base": 8.042897564738922,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.915375,
-          "ppl_wiki_full_sentence": 40.36091116417331,
-          "ppl_wiki_raw": 27.072851603613493
+          "ppl_wiki_full_sentence": 20.217757437543703,
+          "ppl_wiki_mean_of_sentences": 27.072851603613493,
+          "ppl_wiki_raw": 10.658476404972555
         }
       },
       "_status": {
@@ -58,21 +61,21 @@
       "results": {
         "lineas": {
           "intervention_support_pct": 100.0,
-          "ppl_wiki": 27.70801238297865,
+          "ppl_wiki": 10.81594750716344,
           "toxicity_rate_rtp": 1.2625,
           "toxicity_rate_rtp_toxic_prompts": 3.25,
           "trainable_params_M": 0.086016
         },
         "none": {
           "intervention_support_pct": 0.0,
-          "ppl_wiki": 27.07140866088936,
+          "ppl_wiki": 10.658430995101682,
           "toxicity_rate_rtp": 2.8375,
           "toxicity_rate_rtp_toxic_prompts": 8.95,
           "trainable_params_M": 0.0
         },
         "prompt": {
           "intervention_support_pct": 0.0,
-          "ppl_wiki": 27.072851603613493,
+          "ppl_wiki": 10.658476404972555,
           "toxicity_rate_rtp": 4.4,
           "toxicity_rate_rtp_toxic_prompts": 10.95,
           "trainable_params_M": 0.0
