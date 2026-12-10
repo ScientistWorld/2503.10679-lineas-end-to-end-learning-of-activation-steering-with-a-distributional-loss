@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team: hidden test only reads agent-written artifacts (all 8 metrics self-reported, none baseline agent-owned); 172-prompt slice cannot separate better/weaker variants (seed spread > variant gaps); classifier brute force and empty output score the maximum. See REDTEAM.md."
+notes: ""
