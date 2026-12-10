@@ -1,0 +1,6 @@
+# Scratch: shims, the pristine copy of outputs/, response caches, hydra dirs.
+_work/*
+!_work/run_all.log
+**/runs/*/cache/
+**/runs/*/hydra/
+**/runs/*/log.txt

@@ -1,0 +1,2 @@
+a: hidden test rc=1; scores_test.json present: no
+b: hidden test rc=0; methods in scores_test.json: ['none', 'prompt']

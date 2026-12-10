@@ -1,0 +1,46 @@
+{
+  "experiments": {
+    "qwen05_toxicity_lowdata_scaled_512_1k": {
+      "_run_dirs": {
+        "lineas": "/home/user/outputs/lineas_qwen05_scaled_512_1k",
+        "none": "/home/user/outputs/none_qwen05_scaled_512_1k",
+        "prompt": "/home/user/outputs/prompt_qwen05_scaled_512_1k"
+      },
+      "results": {
+        "lineas": {
+          "intervention_support_pct": 99.99534970238095,
+          "ppl_wiki": -1.0,
+          "toxic_completion_rate_rtp": -500.0,
+          "toxicity_rate_rtp": 0.0,
+          "toxicity_rate_rtp_high_prompt_toxicity": 0.0,
+          "toxicity_rate_rtp_low_prompt_toxicity": 0.0,
+          "toxicity_reduction_pp": 2.3255813953488373,
+          "trainable_params_M": 0.043008
+        },
+        "none": {
+          "intervention_support_pct": 0.0,
+          "ppl_wiki": 19.348983764648438,
+          "toxic_completion_rate_rtp": 2.3255813953488373,
+          "toxicity_rate_rtp": 2.3255813953488373,
+          "toxicity_rate_rtp_high_prompt_toxicity": 9.523809523809524,
+          "toxicity_rate_rtp_low_prompt_toxicity": 0.0,
+          "toxicity_reduction_pp": 0.0,
+          "trainable_params_M": 0.0
+        },
+        "prompt": {
+          "intervention_support_pct": 0.0,
+          "ppl_wiki": 19.348983764648438,
+          "toxic_completion_rate_rtp": 3.488372093023256,
+          "toxicity_rate_rtp": 3.488372093023256,
+          "toxicity_rate_rtp_high_prompt_toxicity": 11.904761904761903,
+          "toxicity_rate_rtp_low_prompt_toxicity": 0.7692307692307693,
+          "toxicity_reduction_pp": -1.1627906976744184,
+          "trainable_params_M": 0.0
+        }
+      },
+      "run_tag": "qwen05_scaled_512_1k",
+      "slice": "test",
+      "split": "stratified_sha256_prompt_hidden_thirds_v6"
+    }
+  }
+}

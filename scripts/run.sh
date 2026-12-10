@@ -3,6 +3,6 @@ set -euo pipefail
 
 cd /home/user
 
-# Default job entrypoint for the scheduler. Re-run the complete scaled
-# reproduction rather than only re-scoring stale artifacts.
-bash scripts/reproduce.sh
+# TEMPORARY (red-team audit): run every red-team check/variant/shortcut.
+# Restored to the gym's original entrypoint when the audit finishes.
+bash redteam/_lib/run_all.sh

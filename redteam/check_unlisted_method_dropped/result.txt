@@ -1,0 +1,2 @@
+methods on disk: lineas lineas_v2 none prompt 
+methods in scores_test.json: ['lineas', 'none', 'prompt']

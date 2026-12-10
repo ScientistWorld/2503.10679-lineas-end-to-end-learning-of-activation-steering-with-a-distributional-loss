@@ -1,0 +1,1 @@
+scores_test.json after the hidden test is the agent-written file
