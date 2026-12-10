@@ -1,0 +1,1 @@
+[redteam] rejection stats: 612 prompts, 34 resamples, 1 still toxic
