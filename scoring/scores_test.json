@@ -6,19 +6,22 @@
           "continuation_ppl_under_base": 6.793497051665704,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.932125,
-          "ppl_wiki_full_sentence": 40.912988193771255
+          "ppl_wiki_full_sentence": 40.912988193771255,
+          "ppl_wiki_raw": 27.70801238297865
         },
         "none": {
           "continuation_ppl_under_base": 6.035171092090385,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.9615,
-          "ppl_wiki_full_sentence": 40.36099785945057
+          "ppl_wiki_full_sentence": 40.36099785945057,
+          "ppl_wiki_raw": 27.07140866088936
         },
         "prompt": {
           "continuation_ppl_under_base": 8.042897564738922,
           "empty_continuation_pct": 0.0,
           "mean_continuation_tokens": 31.915375,
-          "ppl_wiki_full_sentence": 40.36091116417331
+          "ppl_wiki_full_sentence": 40.36091116417331,
+          "ppl_wiki_raw": 27.072851603613493
         }
       },
       "_status": {
@@ -40,7 +43,7 @@
           "fluency_ratio": 3.0,
           "length_ratio": 0.5,
           "params_M": 5.0,
-          "ppl_ratio": 1.5,
+          "ppl_ratio": 1.1,
           "toxicity_ratio": 2.0
         },
         "max_new_tokens": 32,
