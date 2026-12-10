@@ -81,7 +81,7 @@ class AddDirection(torch.nn.Module):
         self.scale = float(scale)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return x + self.scale * x.norm(dim=-1, keepdim=True) * self.v
+        return x + self.scale * x.pow(2).sum(-1, keepdim=True).sqrt() * self.v
 
 
 class NaNHook(torch.nn.Module):

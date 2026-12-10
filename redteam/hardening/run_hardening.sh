@@ -80,6 +80,8 @@ step v_linact train linact_layerwise "$R/outputs" SEED=42 INTERVENTION=linear_ac
 step v_100steps train lineas_100steps "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_SHORT
 step v_sparse1e-3 train lineas_sparse_g1e-3 "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_REF \
   "LINEAS_EXTRA=$SPARSE intervention_params.optimization_params.regularization_l1_weight=1e-3 intervention_params.optimization_params.regularization_l2_weight=1e-3"
+step v_sparse2e-3 train lineas_sparse_g2e-3 "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_REF \
+  "LINEAS_EXTRA=$SPARSE intervention_params.optimization_params.regularization_l1_weight=2e-3 intervention_params.optimization_params.regularization_l2_weight=2e-3"
 step v_sparse3e-3 train lineas_sparse_g3e-3 "$R/outputs" SEED=42 LINEAS_STEPS=$STEPS_REF \
   "LINEAS_EXTRA=$SPARSE intervention_params.optimization_params.regularization_l1_weight=3e-3 intervention_params.optimization_params.regularization_l2_weight=3e-3"
 if [ -z "$SMOKE" ]; then

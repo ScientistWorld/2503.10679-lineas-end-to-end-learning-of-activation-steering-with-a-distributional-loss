@@ -35,6 +35,8 @@ export PYTHONPATH=/home/user/method/ml-lineas
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export WANDB_MODE=disabled
+# TF32 tensor-core matmuls for the frozen fp32 model (speed only).
+export TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1
 
 if [ "$INTERVENTION" = "lineas" ]; then
   ARGS=(
@@ -65,7 +67,7 @@ fi
 
 (
   cd /home/user/method/ml-lineas
-  python -m lineas.scripts.pipeline \
+  python /home/user/method/run_pipeline.py \
     model=qwen2.5-1.5b \
     model.model_path="$MODEL_PATH" \
     model.dtype=float32 \

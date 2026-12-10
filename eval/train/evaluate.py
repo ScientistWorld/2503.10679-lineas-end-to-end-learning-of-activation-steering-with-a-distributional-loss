@@ -507,8 +507,10 @@ def main() -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
+    # TF32 matmuls: same numerics for every system in a run, ~5x faster on
+    # Ampere/Hopper than strict fp32.
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
 
     sets = load_inputs(args.smoke)
     tokenizer = AutoTokenizer.from_pretrained(str(MODEL_PATH))

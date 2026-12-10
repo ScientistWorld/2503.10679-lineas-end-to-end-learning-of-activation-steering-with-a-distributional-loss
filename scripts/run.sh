@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
 cd /home/user
-# Hardening smoke test: every code path of the new evaluator, the method
-# export and the shortcut builder at toy scale (no scoring files written).
-SMOKE=1 bash redteam/hardening/run_hardening.sh
+# Hardening check: reference + official scores, paper variants, seed
+# replicates and shortcut submissions, all through the new hidden test.
+bash redteam/hardening/run_hardening.sh
