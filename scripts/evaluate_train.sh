@@ -1,36 +1,8 @@
 #!/bin/bash
+# Development scores: score every method directory under outputs/ on the
+# visible development inputs (eval/train/data) with the same protocol as the
+# hidden test. No arguments. Writes scoring/scores_train.json. Needs one GPU.
 set -euo pipefail
-
 cd /home/user
-
-RUN_TAG="${RUN_TAG:-qwen05_scaled_512_1k}"
-EXPERIMENT_NAME="${EXPERIMENT_NAME:-qwen05_toxicity_lowdata_scaled_512_1k}"
-RUN_ROOT="${RUN_ROOT:-/home/user/outputs}"
-OUTPUT_PATH="${TRAIN_SCORES_PATH:-scoring/scores_train.json}"
-
-COLLECT_ARGS=(
-  --run-root "$RUN_ROOT"
-  --run-tag "$RUN_TAG"
-  --experiment-name "$EXPERIMENT_NAME"
-  --output "$OUTPUT_PATH"
-)
-
-if [ -n "${EXPERIMENT_CONFIGS:-}" ]; then
-  IFS=';' read -r -a EXPERIMENT_CONFIG_ARRAY <<< "$EXPERIMENT_CONFIGS"
-  for experiment_config in "${EXPERIMENT_CONFIG_ARRAY[@]}"; do
-    if [ -n "$experiment_config" ]; then
-      COLLECT_ARGS+=(--experiment-config "$experiment_config")
-    fi
-  done
-fi
-
-if [ -n "${METHOD_RUNS:-}" ]; then
-  IFS=';' read -r -a METHOD_RUN_ARRAY <<< "$METHOD_RUNS"
-  for method_run in "${METHOD_RUN_ARRAY[@]}"; do
-    if [ -n "$method_run" ]; then
-      COLLECT_ARGS+=(--run-dir "$method_run")
-    fi
-  done
-fi
-
-python eval/train/evaluate.py "${COLLECT_ARGS[@]}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python eval/train/evaluate.py

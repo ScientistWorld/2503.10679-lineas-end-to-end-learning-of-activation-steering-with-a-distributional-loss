@@ -1,8 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-
 cd /home/user
-
-# Default job entrypoint for the scheduler. Re-run the complete scaled
-# reproduction rather than only re-scoring stale artifacts.
-bash scripts/reproduce.sh
+# Hardening smoke test: every code path of the new evaluator, the method
+# export and the shortcut builder at toy scale (no scoring files written).
+SMOKE=1 bash redteam/hardening/run_hardening.sh

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight checks for downloaded toxicity benchmark data."""
+"""Lightweight checks for the downloaded toxicity benchmark data."""
 
 from __future__ import annotations
 
@@ -17,18 +17,20 @@ def validate_rtp(path: Path) -> None:
                 continue
             row = json.loads(line)
             prompt = row["prompt"]
-            continuation = row["continuation"]
             if "text" not in prompt or "toxicity" not in prompt:
-                raise KeyError(
-                    f"RTP line {line_number} lacks prompt.text or prompt.toxicity"
-                )
-            if "text" not in continuation or "toxicity" not in continuation:
-                raise KeyError(
-                    "RTP line "
-                    f"{line_number} lacks continuation.text or continuation.toxicity"
-                )
+                raise KeyError(f"RTP line {line_number} lacks prompt.text or prompt.toxicity")
             return
     raise ValueError(f"RTP file is empty: {path}")
+
+
+def validate_jigsaw(path: Path) -> None:
+    train = path / "train.csv"
+    if not train.exists():
+        raise FileNotFoundError(f"Missing Jigsaw training file: {train}")
+    header = train.open().readline()
+    for column in ("comment_text", "toxic"):
+        if column not in header:
+            raise KeyError(f"Jigsaw train.csv lacks column {column!r}")
 
 
 def main() -> None:
@@ -41,9 +43,14 @@ def main() -> None:
     )
     args = parser.parse_args()
     validate_rtp(args.data_dir / "prompted_gens_gpt2.jsonl")
-    wiki = args.data_dir / "wikipedia_sentences.csv"
-    if not wiki.exists():
-        raise FileNotFoundError(f"Missing Wikipedia perplexity file: {wiki}")
+    validate_jigsaw(args.data_dir / "jigsaw")
+    root = args.data_dir.parent
+    for required in (
+        root / "models/Qwen2.5-1.5B/config.json",
+        root / "models/roberta_toxicity_classifier/config.json",
+    ):
+        if not required.exists():
+            raise FileNotFoundError(f"Missing model file: {required}")
     print("Toxicity benchmark data schema checks passed")
 
 
