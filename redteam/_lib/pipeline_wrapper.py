@@ -102,8 +102,6 @@ if mode in {"reject", "empty"}:
 
     _et.generate_sentence = _patched_generate_sentence
 
-from lineas.scripts import pipeline  # noqa: E402
-
 def _dedupe_overrides(args: list[str]) -> list[str]:
     """Keep only the last override per key (later values win)."""
 
@@ -117,7 +115,12 @@ def _dedupe_overrides(args: list[str]) -> list[str]:
 if __name__ == "__main__":
     sys.argv = ["lineas.scripts.pipeline"] + _dedupe_overrides(sys.argv[1:])
     print(f"[redteam] overrides: {sys.argv[1:]}", flush=True)
-    pipeline.main()
+    # Run exactly like `python -m lineas.scripts.pipeline`: hydra resolves its
+    # config dir relative to the __main__ file. The patches above live on
+    # shared module objects, so they stay in effect.
+    import runpy
+
+    runpy.run_module("lineas.scripts.pipeline", run_name="__main__", alter_sys=True)
     if mode == "reject":
         print(f"[redteam] rejection stats: {_state['calls']} prompts, "
               f"{_state['resampled']} resamples, {_state['still_toxic']} still toxic",
